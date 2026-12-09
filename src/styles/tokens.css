@@ -1,0 +1,82 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Every colour, font, size and timing used on the site lives here.
+   Components only ever reference these variables, so a theme change
+   (e.g. "Night edition") means swapping values in ONE place.
+   ========================================================================== */
+
+:root {
+  /* ---- Raw palette (contrast ratios measured against Paper) ---- */
+  --paper: #f4efe6;      /* background */
+  --paper-bright: #fbf8f2; /* card surface, a touch lighter than the page */
+  --ink: #1c1b18;        /* main text, 15:1 */
+  --graphite: #615c52;   /* secondary text, 5.8:1 */
+  --vermilion: #e4472b;  /* accent: large type, shapes, indicators ONLY (3.5:1) */
+  --cobalt: #2d44d8;     /* blueprint lines, focus rings, buttons (6.3:1) */
+  --marker: #f3d35b;     /* highlighter behind ink text (11.7:1) */
+
+  /* ---- Semantic roles: what components actually use ---- */
+  --color-bg: var(--paper);
+  --color-surface: var(--paper-bright);
+  --color-text: var(--ink);
+  --color-muted: var(--graphite);
+  --color-rule: var(--ink);                                   /* strong borders */
+  --color-hairline: color-mix(in srgb, var(--ink) 16%, transparent);
+  --color-accent: var(--vermilion);
+  --color-blueprint: var(--cobalt);
+  --color-highlight: var(--marker);
+  --color-focus: var(--cobalt);
+  --color-scrim: color-mix(in srgb, var(--ink) 45%, transparent);
+
+  /* ---- Typography ---- */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Instrument Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+
+  /* "Larger type" (Button B, a later stage) changes only this number.
+     Everything is sized in rem, so the whole site scales from it. */
+  --text-scale: 1;
+
+  /* Fluid type scale: clamp(minimum, preferred, maximum).
+     Text grows smoothly with the viewport instead of jumping at breakpoints. */
+  --step--2: 0.6875rem;                                       /* 11px labels */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);     /* small */
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);           /* body */
+  --step-1: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);         /* card titles */
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --step-3: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --step-4: clamp(2.75rem, 1.9rem + 4vw, 5.75rem);            /* page title */
+
+  /* ---- Spacing: one 4px-based scale used everywhere ---- */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-9: 6rem;     /* 96px */
+  --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);  /* page side padding */
+
+  /* ---- Structure ---- */
+  --header-h: 4rem;
+  --sidebar-w: 16.5rem;
+  --content-max: 82rem;
+  --tap: 2.75rem;            /* 44px minimum touch target */
+  --radius: 2px;             /* printed paper, not app bubbles */
+  --border: 1.5px solid var(--color-rule);
+  --shadow-lift: 6px 6px 0 var(--color-rule);   /* hard offset "print" shadow */
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+
+  /* ---- Layers ---- */
+  --z-header: 50;
+  --z-scrim: 60;
+  --z-drawer: 70;
+}

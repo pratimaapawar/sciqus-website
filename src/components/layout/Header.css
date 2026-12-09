@@ -1,0 +1,144 @@
+/* ==========================================================================
+   HEADER: sticky top bar.
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  background: var(--color-bg);
+  border-bottom: var(--border);
+}
+
+/* ---------- Wordmark ---------- */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark em {
+  font-weight: 400;
+}
+
+/* A tiny vermilion block that echoes the favicon. */
+.wordmark__mark {
+  width: 0.7em;
+  height: 1em;
+  background: var(--color-accent);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.wordmark:hover .wordmark__mark {
+  transform: scaleX(1.6);
+  transform-origin: left;
+}
+
+/* ---------- Viewport readout ---------- */
+.readout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-hairline);
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;   /* digits don't jiggle while resizing */
+  white-space: nowrap;
+}
+
+.readout__size {
+  color: var(--color-text);
+}
+
+.readout__device {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* "Live" indicator: a soft pulse (switched off by reduced motion). */
+.readout__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: readout-pulse 2s var(--ease-in-out) infinite;
+}
+
+@keyframes readout-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Phones: keep only the width so the header never overflows at 320px. */
+@media (max-width: 29.99rem) {
+  .readout__label,
+  .readout__height,
+  .readout__device {
+    display: none;
+  }
+}
+
+/* ---------- Hamburger ---------- */
+.menu-button {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--tap);
+  height: var(--tap);
+  margin-left: calc(var(--space-2) * -1);   /* optically align with the gutter */
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.menu-button__bars {
+  display: grid;
+  gap: 5px;
+  width: 22px;
+}
+
+.menu-button__bars span {
+  display: block;
+  height: 2px;
+  background: var(--color-text);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-fast) linear;
+}
+
+/* Open state: top and bottom bars rotate into an X, middle bar fades.
+   7px = bar height (2px) + gap (5px). */
+.menu-button[aria-expanded='true'] .menu-button__bars span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button[aria-expanded='true'] .menu-button__bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button[aria-expanded='true'] .menu-button__bars span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Desktop: the sidebar is always visible, so no hamburger. */
+@media (min-width: 64rem) {
+  .menu-button {
+    display: none;
+  }
+}

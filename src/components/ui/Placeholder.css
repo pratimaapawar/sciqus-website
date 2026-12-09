@@ -1,0 +1,40 @@
+/* Temporary placeholder: cobalt "blueprint" hatching so it reads as
+   unfinished by design, not as broken content. */
+.placeholder {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  min-height: 12rem;
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--color-blueprint);
+  border: 1.5px dashed var(--color-blueprint);
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--cobalt) 7%, transparent) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+.placeholder__flag {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-blueprint);
+  color: var(--paper);
+}
+
+.placeholder__req {
+  max-width: 32ch;
+  color: var(--color-text);
+  font-size: var(--step--1);
+}
+
+.placeholder__next {
+  opacity: 0.85;
+}
+
+/* The hero container gets a taller placeholder, matching its final role. */
+.specimen--c1 .placeholder {
+  min-height: clamp(16rem, 38vw, 26rem);
+}

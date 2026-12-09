@@ -1,122 +1,87 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Header from './components/layout/Header'
+import Sidebar from './components/layout/Sidebar'
+import Masthead from './components/layout/Masthead'
+import SpecimenCard from './components/ui/SpecimenCard'
+import Placeholder from './components/ui/Placeholder'
+import { sections } from './data/sections'
+import { useMediaQuery } from './hooks/useMediaQuery'
+import { useScrollSpy } from './hooks/useScrollSpy'
 
-function App() {
-  const [count, setCount] = useState(0)
+const sectionIds = sections.map((s) => s.id)
+
+export default function App() {
+  // Must match the 64rem breakpoint in the CSS.
+  const isDesktop = useMediaQuery('(min-width: 64rem)')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
+  const activeId = useScrollSpy(sectionIds)
+
+  // When the layout switches to desktop, forget the open menu, so narrowing
+  // the window again doesn't pop the drawer back open. (React's documented
+  // "adjust state when a value changes" pattern, with no effect needed.)
+  const [wasDesktop, setWasDesktop] = useState(isDesktop)
+  if (wasDesktop !== isDesktop) {
+    setWasDesktop(isDesktop)
+    if (isDesktop) setMenuOpen(false)
+  }
+
+  // The drawer only exists below 1024px.
+  const drawerOpen = menuOpen && !isDesktop
+
+  const toggleMenu = () => setMenuOpen((open) => !open)
+
+  // useCallback keeps the same function between renders, so the Sidebar's
+  // Escape-key listener isn't torn down and re-added on every render.
+  const closeMenu = useCallback(({ returnFocus }) => {
+    setMenuOpen(false)
+    if (returnFocus) menuButtonRef.current?.focus()
+  }, [])
+
+  // Freeze page scrolling behind the open drawer.
+  useEffect(() => {
+    document.documentElement.classList.toggle('is-scroll-locked', drawerOpen)
+  }, [drawerOpen])
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-      <div className="ticks"></div>
+      <Header
+        menuOpen={drawerOpen}
+        onMenuToggle={toggleMenu}
+        menuButtonRef={menuButtonRef}
+      />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <div className="shell">
+        <Sidebar
+          isDesktop={isDesktop}
+          drawerOpen={drawerOpen}
+          activeId={activeId}
+          onClose={closeMenu}
+        />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        {/* While the drawer is open, the page behind it is `inert`:
+            no clicks, no Tab focus, hidden from screen readers. */}
+        <main id="main" className="page" inert={drawerOpen}>
+          <Masthead />
+
+          <div className="specimens">
+            {sections.map((section) => (
+              <SpecimenCard key={section.id} section={section}>
+                <Placeholder requirement={section.requirement} />
+              </SpecimenCard>
+            ))}
+          </div>
+
+          <footer className="site-footer mono-label">
+            <span>Layout, Annotated · Sciqus frontend task</span>
+            <span>React + Vite · hand-written CSS · no UI library</span>
+          </footer>
+        </main>
+      </div>
     </>
   )
 }
-
-export default App
