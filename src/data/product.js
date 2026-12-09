@@ -76,6 +76,47 @@ export const features = [
   },
 ]
 
+// Container 01: the hero. The lead restates the supplied company
+// description; it adds no capabilities or claims.
+export const hero = {
+  lead: 'Manage, retain and grow your existing customers, with your team aligned on every account and a clear direction for each action towards customer growth.',
+  cta: { label: 'Book a demo', href: '#c5' },
+  carouselLabel: 'Sciqus AMS interface mockups',
+  mockupNote:
+    'Illustrative interface mockups with sample data. These are not actual Sciqus AMS screens.',
+}
+
+// Container 01 carousel: one slide per mockup. Titles and summaries restate
+// the supplied features; `alt` describes the mockup for screen readers.
+// All names, numbers and dates inside the mockups are SAMPLE DATA:
+// generic "Account A/B/C", roles instead of people, no real customers.
+export const heroSlides = [
+  {
+    id: 'overview',
+    title: 'Account overview',
+    summary: 'Insights into each customer account, in one place.',
+    alt: 'Illustrative mockup of an account overview screen with sample data: counts of open tickets, upcoming meetings, invoices due and documents; upsell, cross-sell and referral opportunities; and recent account activity.',
+  },
+  {
+    id: 'tickets',
+    title: 'Ticketing and support',
+    summary: 'Customer support through ticketing, with insights into tickets.',
+    alt: 'Illustrative mockup of a ticketing screen with sample data: ticket counts by status and a list of support tickets with priority and status.',
+  },
+  {
+    id: 'meetings',
+    title: 'Client meetings',
+    summary: 'Client meetings, booked with assistance.',
+    alt: 'Illustrative mockup of a client meetings screen with sample data: a week calendar with three account meetings and a list of suggested booking slots.',
+  },
+  {
+    id: 'invoices',
+    title: 'Invoices and documents',
+    summary: 'Access to invoices, payments, contracts and documents.',
+    alt: 'Illustrative mockup of an invoices and documents screen with sample data: a list of invoices with amounts and payment status, and a list of contract documents.',
+  },
+]
+
 // Shown in the footer and the README.
 export const disclaimer =
   'Concept website created for a Sciqus frontend assignment. This is not the official Sciqus website. Product interface mockups contain illustrative sample data.'

@@ -1,12 +1,16 @@
 /* ==========================================================================
    LAYOUT: the page skeleton.
 
-   Breakpoints (mobile-first: base styles are for phones, then we add):
-     < 1024px   letterhead header + hamburger, sidebar becomes a drawer
-     >= 1024px  sidebar sits permanently on the left (64rem)
+   Follows the assignment wireframe. Breakpoints (mobile-first):
+     < 1024px      header + hamburger (sidebar is a drawer); the six
+                   containers stack in order, 01 → 06
+     1024–1279px   permanent sidebar; two-column grid (64rem)
+     >= 1280px     permanent sidebar; the wireframe's 3-across grid (80rem):
+                   top row 01 | 02 | 03 at 2:1:1, bottom row 04 | 05 | 06
+                   at 1:1:1
 
-   The six-container grid responds to the width of <main> itself (a CSS
-   container query), not the whole window, because the sidebar takes space.
+   rem in media queries uses the browser's default size, so the "Larger
+   type" setting never moves these breakpoints.
    ========================================================================== */
 
 /* ---------- App shell: sidebar column + content column ---------- */
@@ -28,13 +32,12 @@
   min-width: 0;
   max-width: var(--content-max);
   margin-inline: auto;
-  padding: var(--space-7) var(--gutter) var(--space-6);
+  padding: var(--space-5) var(--gutter) var(--space-6);
 }
 
 @media (min-width: 64rem) {
   .content {
-    padding-top: var(--space-8);
-    padding-inline: var(--space-8);
+    padding: var(--space-6) var(--space-6) var(--space-6) var(--space-2);
   }
 }
 
@@ -44,14 +47,15 @@
 }
 
 /* ---------- The six containers ----------
-   Phone: one column, in order 01 → 06. Containers are separated by
-   whitespace and a single hairline, not by boxes. */
+   Phone and tablet: one column, in order 01 → 06. Each container is its
+   own panel (ContainerSection.css). Rows stretch, so the panels in a row
+   always share one height, as in the wireframe. */
 .sections {
-  --grid-gap-x: var(--space-7);
+  --grid-gap-x: var(--grid-gap);
   --cols: 1;            /* column count, read by Reviewer view's overlay */
   position: relative;   /* anchors that overlay */
   display: grid;
-  gap: var(--section-gap) var(--grid-gap-x);
+  gap: var(--grid-gap);
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'c1'
@@ -62,33 +66,29 @@
     'c6';
 }
 
-/* Medium: content column at least 640px wide. Introduction and
-   Capabilities sit side by side; everything else spans both columns. */
-@container page (min-width: 40rem) {
+/* 1024–1279px: two columns beside the sidebar. 01 and 06 span the full
+   width (01 needs the room for its carousel); 02|03 and 04|05 pair up. */
+@media (min-width: 64rem) {
   .sections {
     --cols: 2;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       'c1 c1'
       'c2 c3'
-      'c4 c4'
-      'c5 c5'
+      'c4 c5'
       'c6 c6';
   }
 }
 
-/* Wide: content column at least 896px wide, the asymmetric 12-column
-   editorial grid. Each area name maps to one container. */
-@container page (min-width: 56rem) {
+/* 1280px and up: the wireframe. 12 columns make both rows exact:
+   top 6 + 3 + 3 (2:1:1), bottom 4 + 4 + 4 (1:1:1). */
+@media (min-width: 80rem) {
   .sections {
-    --grid-gap-x: var(--space-8);
     --cols: 12;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
-      'c1 c1 c1 c1 c1 c1 c1 c1 c1 c1 c1 c1'
-      'c2 c2 c2 c2 c2 c3 c3 c3 c3 c3 c3 c3'
-      'c4 c4 c4 c4 c4 c4 c4 c4 c4 c4 c4 c4'
-      'c5 c5 c5 c5 c6 c6 c6 c6 c6 c6 c6 c6';
+      'c1 c1 c1 c1 c1 c1 c2 c2 c2 c3 c3 c3'
+      'c4 c4 c4 c4 c5 c5 c5 c5 c6 c6 c6 c6';
   }
 }
 
@@ -104,7 +104,7 @@
 .site-footer {
   display: grid;
   gap: var(--space-3);
-  margin-top: var(--section-gap);
+  margin-top: var(--space-8);
   padding-top: var(--space-6);
   border-top: var(--hairline);
   font-size: var(--step--1);

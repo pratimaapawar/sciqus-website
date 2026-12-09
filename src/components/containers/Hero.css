@@ -1,0 +1,90 @@
+/* ==========================================================================
+   HERO (Container 01): lead, call to action, and the entrance.
+   ========================================================================== */
+
+.hero__lead {
+  max-width: 38ch;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 0.75rem + 1cqi, 1.3125rem);   /* follows the panel; never below 16px */
+  line-height: 1.5;
+}
+
+/* Slightly tighter vertical rhythm in the hero than in other containers:
+   kicker to headline, and headline to lead and button. */
+.section--c1 {
+  gap: var(--space-4);
+}
+
+.section--c1 .section__head {
+  row-gap: var(--space-2);
+}
+
+.section--c1 .section__intro {
+  gap: var(--space-4);
+}
+
+/* Primary call to action: the same plum pill as the header button, a size up. */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding-inline: var(--space-6) var(--space-5);
+  color: var(--color-on-brand);
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--color-brand);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.hero__cta svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__cta:hover {
+    background: var(--color-brand-hover);
+  }
+
+  .hero__cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.hero__cta:active {
+  background: var(--color-brand-press);
+  transform: scale(0.97);
+}
+
+/* ---------- Entrance ----------
+   Seen once per visit, so it may take its time: a short rise and fade,
+   staggered from the kicker down to the product. CSS (not GSAP) so it
+   starts with the first paint, before any JavaScript has run.
+   Under "reduce motion" the global rule in base.css makes it instant. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.section--c1 .section__eyebrow,
+.section--c1 .section__title,
+.section--c1 .section__intro,
+.hero__showcase {
+  animation: hero-rise 700ms var(--ease-out) both;
+}
+
+.section--c1 .section__title { animation-delay: 60ms; }
+.section--c1 .section__intro { animation-delay: 140ms; }
+.hero__showcase { animation-delay: 240ms; }

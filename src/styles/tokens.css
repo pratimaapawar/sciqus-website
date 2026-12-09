@@ -37,8 +37,9 @@
   --stone: #8e8699;      /* UI boundaries such as switch tracks, 3.4:1 (WCAG 1.4.11) */
 
   /* ---- Semantic roles: what components actually use ---- */
-  --color-bg: var(--white);
-  --color-surface: var(--plum-50);
+  --color-bg: var(--plum-50);          /* page canvas the six panels sit on */
+  --color-panel: var(--white);         /* the six assignment containers */
+  --color-surface: var(--plum-50);     /* quiet fills inside a panel */
   --color-text: var(--ink);
   --color-muted: var(--slate);
   --color-hairline: color-mix(in srgb, var(--ink) 10%, transparent);
@@ -87,18 +88,25 @@
   --space-9: 6rem;     /*  96px */
   --space-10: 8rem;    /* 128px */
   --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);  /* page side padding */
-  --section-gap: clamp(4rem, 2.5rem + 6vw, 8rem); /* vertical rhythm between containers */
 
   /* ---- Structure ---- */
   --header-h: 4rem;          /* 64px on mobile; 80px on desktop (below) */
   --logo-h: 2.25rem;         /* 36px on mobile; 56px on desktop (below) */
   --sidebar-w: 15rem;
-  --content-max: 76rem;
+  --content-max: 100rem;     /* wide screens give Container 1 more room */
   --tap: 2.75rem;            /* 44px minimum touch target */
   --radius-sm: 6px;
   --radius: 12px;
   --radius-pill: 999px;
+  --radius-panel: 16px;
   --hairline: 1px solid var(--color-hairline);
+  /* Containers: a whisper of plum border and a soft, low shadow, enough to
+     separate six panels without looking like dashboard cards. */
+  --panel-border: 1px solid color-mix(in srgb, var(--plum-700) 10%, transparent);
+  --shadow-panel:
+    0 1px 2px rgb(36 18 58 / 0.04),
+    0 12px 32px -18px rgb(36 18 58 / 0.14);
+  --grid-gap: clamp(1rem, 0.6rem + 0.8vw, 1.5rem);
   --shadow-drawer: 0 0 0 1px var(--color-hairline), 0 24px 48px -12px rgb(36 18 58 / 0.25);
 
   /* ---- Motion (curves from Emil Kowalski's design-engineering notes) ---- */

@@ -61,7 +61,8 @@
     z-index: auto;
     width: auto;
     height: calc(100dvh - var(--header-h));
-    padding: var(--space-8) var(--space-5) var(--space-6) var(--gutter);
+    padding: var(--space-7) var(--space-5) var(--space-6) var(--gutter);
+    background: transparent;   /* sits on the page canvas beside the panels */
     box-shadow: none;
     transform: none;
     visibility: visible;

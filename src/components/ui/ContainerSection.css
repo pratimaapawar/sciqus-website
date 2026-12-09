@@ -1,22 +1,25 @@
 /* ==========================================================================
    CONTAINER SECTION: the frame shared by all six containers.
-   No border, no background, no shadow: structure comes from type,
-   whitespace and one hairline rule above each section.
+   Each container is its own panel, as in the assignment wireframe: white,
+   a whisper-thin plum border, a soft low shadow, generous padding. Inside
+   the panel, structure comes from type and whitespace, not more boxes.
+
+   Each panel is also a size container named `section`, so everything in
+   it (headings, the hero, the carousel) adapts to the PANEL's width, not
+   the window's: the same component works at 2:1:1, full width or stacked.
    ========================================================================== */
 
 .section {
+  container: section / inline-size;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
   min-width: 0;
-  padding-top: var(--space-6);
-  border-top: var(--hairline);
-}
-
-/* The hero opens the page, so it needs no rule above it. */
-.section--c1 {
-  padding-top: 0;
-  border-top: 0;
+  padding: clamp(1.25rem, 0.9rem + 0.8vw, 1.75rem);
+  background: var(--color-panel);
+  border: var(--panel-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .section__head {
@@ -39,13 +42,15 @@
 }
 
 .section__title {
-  font-size: var(--step-2);
+  /* Sized by the panel (cqi = 1% of its width): a narrow 1:1:1 panel gets
+     a compact heading, a full-width one a larger heading. */
+  font-size: clamp(1.375rem, 1rem + 3.5cqi, 2.25rem);
   max-width: 22ch;
 }
 
 /* The hero's <h1>: the big editorial headline. */
 .section__title--h1 {
-  font-size: var(--step-4);
+  font-size: clamp(2.25rem, 0.5rem + 8.5cqi, 4.5rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -56,6 +61,33 @@
 .section__title em {
   font-style: normal;
   color: var(--color-accent);
+}
+
+/* Optional intro beside the heading (used by the hero). Stacked below the
+   heading unless the PANEL is at least 52rem wide, which happens only when
+   Container 1 spans the full two-column row (about 1180–1279px). In the
+   2:1:1 wireframe row it always stacks. */
+.section__intro {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+@container section (min-width: 52rem) {
+  .section__head--split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-8);
+    align-items: end;
+  }
+
+  .section__head--split > .section__eyebrow,
+  .section__head--split > .section__assignment {
+    grid-column: 1 / -1;
+  }
+
+  .section__head--split > .section__intro {
+    padding-bottom: 0.4em;   /* sits on the headline's baseline, not its descenders */
+  }
 }
 
 .section__body {

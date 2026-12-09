@@ -19,11 +19,11 @@ Management Solution, built around the message **Manage. Retain. Grow.**
 | Six containers | `src/data/sections.js` → rendered in a named CSS Grid |
 | Single column on mobile | `grid-template-areas` collapse to one column |
 | Media queries, Grid / Flexbox | `src/styles/layout.css`, component CSS files |
-| Responsive type and images | Fluid `clamp()` type scale; logo sized by height so its ratio is preserved; `object-fit` for carousel imagery *(Stage 3b)* |
+| Responsive type and images | Fluid `clamp()` type scale; logo sized by height so its ratio is preserved; carousel mockups scale with their container (container queries, `cqi` units) and switch to a single-column layout on phones |
 
 | Container | Assignment role | Content |
 |---|---|---|
-| 01 Overview | Image carousel | Hero with product mockup carousel *(in progress)* |
+| 01 Overview | Image carousel | Hero: headline, lead, call to action and a four-screen carousel of illustrative product mockups (arrows, indicators, autoplay with Stop/Start, swipe, keyboard) |
 | 02 Introduction | Text block | Manage. Retain. Grow. *(in progress)* |
 | 03 Capabilities | Arrow slider | Three core capabilities *(in progress)* |
 | 04 Features | Static content | Seven product features *(in progress)* |

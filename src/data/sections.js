@@ -5,6 +5,7 @@
   id          → HTML id and CSS grid-area name (c1–c6)
   nav         → short label in the sidebar and on the card's index tab
   title       → the container's heading (titleEm is set in brand plum)
+  kicker      → optional: replaces `nav` in the eyebrow above the heading
   assignment  → which assignment requirement it fulfils (shown in Reviewer view)
   requirement → the brief's wording, shown while the container is a placeholder
   planned     → what the finished container will contain
@@ -16,6 +17,7 @@ export const sections = [
     nav: 'Overview',
     title: 'Accounts,',
     titleEm: 'connected.',
+    kicker: 'Sciqus AMS · AI-powered Account Management Solution',
     headingLevel: 1, // the hero holds the page's only <h1>
     assignment: 'Image carousel',
     requirement: 'Image or carousel, e.g. a simple image slider.',

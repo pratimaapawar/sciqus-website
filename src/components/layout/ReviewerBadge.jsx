@@ -2,9 +2,10 @@ import { useViewportSize } from '../../hooks/useViewportSize'
 
 // Same breakpoints as the CSS, used only to name the current layout.
 function layoutLabel(width) {
-  if (width >= 1024) return 'Desktop · sidebar'
-  if (width >= 768) return 'Tablet · drawer'
-  return 'Mobile · drawer'
+  if (width >= 1280) return 'Desktop · sidebar · 3 columns'
+  if (width >= 1024) return 'Desktop · sidebar · 2 columns'
+  if (width >= 768) return 'Tablet · drawer · stacked'
+  return 'Mobile · drawer · stacked'
 }
 
 /*

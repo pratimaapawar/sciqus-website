@@ -21,14 +21,15 @@
   border-radius: var(--radius-sm);
 }
 
-/* Dashed outline around every container. */
+/* Dashed outline around every container panel. The offset stays well
+   under half the grid gap, so neighbouring outlines never touch. */
 :root[data-reviewer='on'] .section {
   outline: 1.5px dashed var(--color-annotation);
-  outline-offset: 8px;
+  outline-offset: 4px;
 }
 
 /* Column overlay: tinted stripes that match the live grid exactly.
-   --cols and --grid-gap-x come from layout.css, set by the same container
+   --cols and --grid-gap-x come from layout.css, set by the same media
    queries that set the real grid (so they are NOT redeclared here: this
    file loads later and would override them). */
 :root[data-reviewer='on'] .sections::before {

@@ -1,0 +1,274 @@
+/* ==========================================================================
+   HERO CAROUSEL: stage, slides, and the control bar beneath them.
+   ========================================================================== */
+
+.carousel {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Quiet plum surface the app window sits on. overflow: hidden keeps the
+   40px slide shift inside the stage. Padding follows the panel's width
+   (cqi), so a 2:1:1 panel doesn't lose a third of its width to padding. */
+.carousel__stage {
+  padding: clamp(0.75rem, 3cqi, 2rem);
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: calc(var(--radius) + 4px);
+}
+
+/* All slides share one grid cell, stacked; GSAP fades between them.
+   `stage` is the container the mockups size themselves against. */
+.carousel__viewport {
+  container: stage / inline-size;
+  display: grid;
+  touch-action: pan-y;        /* vertical scroll stays native; we take sideways */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (pointer: fine) {
+  .carousel__viewport {
+    cursor: grab;
+  }
+
+  .carousel[data-dragging='true'] .carousel__viewport {
+    cursor: grabbing;
+  }
+}
+
+.carousel__slide {
+  grid-area: 1 / 1;
+  display: grid;              /* the mockup stretches to the tallest slide */
+  min-width: 0;
+  will-change: transform, opacity;
+}
+
+/* Before JavaScript runs, only the first slide shows. GSAP takes over. */
+.carousel__slide:not(:first-child) {
+  opacity: 0;
+}
+
+.carousel__mock {
+  display: grid;
+  pointer-events: none;       /* nothing inside is clickable; drags pass through */
+}
+
+/* ---------- Control bar ----------
+   Narrow panel: caption + Stop/Start on one row, arrows and tabs below.
+   Wide panel (>= 40rem): caption left, controls right, on one row. */
+.carousel__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'caption toggle'
+    'nav nav';
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+@container section (min-width: 40rem) {
+  .carousel__bar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: 'caption nav toggle';
+  }
+}
+
+.carousel__toggle {
+  grid-area: toggle;
+}
+
+.carousel__nav {
+  grid-area: nav;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Very narrow panel (a 320px phone, especially with Larger type): six
+   44px targets don't fit on one line, so the indicators take their own
+   centred row above the arrows instead of shrinking below 44px. */
+@container section (max-width: 17rem) {
+  .carousel__nav {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
+
+  .carousel__tabs {
+    order: -1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+.carousel__captions {
+  grid-area: caption;
+  display: grid;
+  min-width: 0;
+}
+
+.carousel__caption {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: 0.1em;
+  max-width: 40ch;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur-base) ease,
+    visibility 0s linear var(--dur-base);
+}
+
+.carousel__caption[data-active='true'] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--dur-base) ease;
+}
+
+.carousel__count {
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel__title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.carousel__summary {
+  color: var(--color-muted);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+/* ---------- Medium panel (26–40rem: Container 1 in the 2:1:1 desktop row): the
+   caption gets the full width, with its count beside the title, and the
+   controls form one toolbar row below: arrows and tabs left, Stop/Start
+   right. Every target stays 44px. Placed after the base caption and nav
+   rules so it overrides them. */
+@container section (min-width: 26rem) and (max-width: 39.99rem) {
+  .carousel {
+    gap: var(--space-3);
+  }
+
+  .carousel__bar {
+    grid-template-areas:
+      'caption caption'
+      'nav toggle';
+    row-gap: var(--space-1);
+  }
+
+  .carousel__nav {
+    justify-content: start;
+  }
+
+  .carousel__caption {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-3);
+    align-items: baseline;
+    max-width: none;
+  }
+
+  .carousel__summary {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Round buttons: previous, next, Stop/Start ---------- */
+.carousel__button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carousel__button:hover {
+    background: var(--plum-100);
+  }
+}
+
+.carousel__button:active {
+  transform: scale(0.94);
+}
+
+.carousel__button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.carousel__stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel__solid {
+  fill: currentColor;
+}
+
+/* ---------- Indicator tabs: 44px targets around slim progress bars ---------- */
+.carousel__tabs {
+  display: flex;
+}
+
+.carousel__tab {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.carousel__track {
+  position: relative;
+  width: 1.75rem;
+  height: 4px;
+  overflow: hidden;
+  background: var(--plum-200);
+  border-radius: 2px;
+  transition: background-color var(--dur-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carousel__tab:hover .carousel__track {
+    background: color-mix(in srgb, var(--plum-200), var(--plum-500) 30%);
+  }
+}
+
+/* The fill: GSAP grows it with the autoplay timer. When autoplay is
+   stopped, the active tab simply shows full. */
+.carousel__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.carousel[data-autoplay='false'] .carousel__tab[aria-selected='true'] .carousel__fill {
+  transform: none;
+}
+
+/* ---------- Illustrative-data notice ---------- */
+.carousel__note {
+  max-width: none;
+  color: var(--color-muted);
+  font-size: var(--step--2);
+}

@@ -5,12 +5,18 @@ import Footer from './components/layout/Footer'
 import ReviewerBadge from './components/layout/ReviewerBadge'
 import ContainerSection from './components/ui/ContainerSection'
 import Placeholder from './components/ui/Placeholder'
+import { HeroIntro, HeroShowcase } from './components/containers/Hero'
 import { sections } from './data/sections'
 import { useMediaQuery } from './hooks/useMediaQuery'
 import { useScrollSpy } from './hooks/useScrollSpy'
 import { useSettings } from './hooks/useSettings'
 
 const sectionIds = sections.map((s) => s.id)
+
+// Containers that are built. The rest show their labelled placeholder.
+const built = {
+  c1: { intro: <HeroIntro />, content: <HeroShowcase /> },
+}
 
 export default function App() {
   // Must match the 64rem breakpoint in the CSS.
@@ -75,14 +81,25 @@ export default function App() {
         <div className="content" inert={drawerOpen}>
           <main id="main" className="page">
             <div className="sections">
-              {sections.map((section) => (
-                <ContainerSection key={section.id} section={section}>
-                  <Placeholder
-                    requirement={section.requirement}
-                    planned={section.planned}
-                  />
-                </ContainerSection>
-              ))}
+              {sections.map((section) => {
+                const done = built[section.id]
+                return (
+                  <ContainerSection
+                    key={section.id}
+                    section={section}
+                    intro={done?.intro}
+                  >
+                    {done ? (
+                      done.content
+                    ) : (
+                      <Placeholder
+                        requirement={section.requirement}
+                        planned={section.planned}
+                      />
+                    )}
+                  </ContainerSection>
+                )
+              })}
             </div>
           </main>
 

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# Local SQLite database (recreate it with: python -m app.seed)
+*.db
+*.db-journal
+
+# Secrets
+.env
+
+# The template IS committed (the root .gitignore ignores .env.*; this re-includes it)
+!.env.example

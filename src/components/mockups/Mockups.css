@@ -1,0 +1,607 @@
+/* ==========================================================================
+   MOCKUPS: illustrative app screens inside the hero carousel.
+
+   Everything is sized in `em`, so one font-size on .mock scales the whole
+   screen, the way a screenshot scales.
+   - Narrow stage (< 36rem): a phone-style single column at 11px. Height
+     follows the content (never clipped); the carousel stretches all four
+     slides to the tallest, so the stage never changes height.
+   - Wide stage: the full app (rail + content) in a 16:9 window whose text
+     size follows the stage width (cqi = 1% of the stage's width).
+   Mockup text is sized in px/cqi, not rem, on purpose: it is an
+   illustration (described by alt text), so the "Larger type" setting
+   leaves it alone, exactly as it would leave a screenshot alone.
+   ========================================================================== */
+
+.mock {
+  --m-line: #efe9f3;      /* hairlines inside the app */
+  --m-bg: #faf8fc;        /* app canvas */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 3.25em minmax(0, 1fr);
+  min-height: 34em;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--ink);
+  text-align: left;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgb(36 18 58 / 0.06),
+    0 1px 2px rgb(36 18 58 / 0.06),
+    0 18px 40px -16px rgb(36 18 58 / 0.22);
+}
+
+@container stage (min-width: 36rem) {
+  .mock {
+    grid-template-columns: 11.5em minmax(0, 1fr);
+    align-self: start;   /* the 16:10 shape decides the height, not stretch */
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    font-size: clamp(10px, 1.42cqi, 15px);
+  }
+}
+
+/* Compact mockup in the 2:1:1 desktop row (stage about 22–36rem): the
+   window is wider than on a phone, so it needs less height to show the
+   same content: half a pixel smaller type (still inside the 10–15px range
+   the wide layout uses) and slightly tighter spacing. Phones keep 34em. */
+@container stage (min-width: 22rem) and (max-width: 35.99rem) {
+  .mock {
+    min-height: 30em;
+    font-size: 10.5px;
+  }
+
+  .mock__main {
+    gap: 0.9em;
+    padding: 1.05em;
+  }
+}
+
+.m-icon {
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Window chrome ---------- */
+.mock__top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-inline: 1.25em;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.mock__menu {
+  display: flex;
+  color: var(--slate);
+}
+
+.mock__brand {
+  color: var(--plum-700);
+  font-size: 1.15em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mock__search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 0;
+  max-width: 24em;
+  height: 2.2em;
+  margin-left: auto;
+  padding-inline: 0.8em;
+  overflow: hidden;
+  color: var(--stone);
+  white-space: nowrap;
+  background: var(--m-bg);
+  border-radius: 6px;
+}
+
+.mock__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  color: var(--plum-700);
+  font-size: 0.85em;
+  font-weight: 600;
+  background: var(--plum-100);
+  border-radius: 50%;
+}
+
+.mock__rail {
+  display: none;
+}
+
+@container stage (min-width: 36rem) {
+  .mock__menu {
+    display: none;
+  }
+
+  .mock__brand {
+    width: 9.25em;   /* lines the search field up with the content column */
+  }
+
+  .mock__search {
+    margin-left: 0;
+  }
+
+  .mock__avatar {
+    margin-left: auto;
+  }
+
+  .mock__rail {
+    display: grid;
+    align-content: start;
+    gap: 0.15em;
+    padding: 1em 0.75em;
+    border-right: 1px solid var(--m-line);
+  }
+}
+
+.mock__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  height: 2.4em;
+  padding-inline: 0.75em;
+  color: var(--slate);
+  border-radius: 6px;
+}
+
+.mock__nav.is-active {
+  color: var(--plum-700);
+  font-weight: 600;
+  background: var(--plum-50);
+}
+
+.mock__main {
+  display: grid;
+  align-content: start;
+  gap: 1.1em;
+  min-width: 0;
+  padding: 1.25em;
+  overflow: hidden;
+  background: var(--m-bg);
+}
+
+@container stage (min-width: 36rem) {
+  .mock__main {
+    gap: 1.25em;
+    padding: 1.5em 1.75em;
+  }
+}
+
+/* ---------- Layout helpers: each element shows in one layout only ---------- */
+@container stage (max-width: 35.99rem) {
+  .m-wide-only {
+    display: none !important;
+  }
+}
+
+@container stage (min-width: 36rem) {
+  .m-narrow-only {
+    display: none !important;
+  }
+}
+
+.m-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em 1em;
+}
+
+.m-head__text {
+  display: grid;
+  min-width: 0;
+}
+
+.m-title {
+  font-size: 1.45em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.m-sub,
+.m-label,
+.m-muted {
+  color: var(--slate);
+}
+
+.m-sub {
+  font-size: 0.95em;
+}
+
+.m-label {
+  font-size: 0.85em;
+}
+
+.m-muted {
+  flex-shrink: 0;
+  font-size: 0.9em;
+}
+
+.m-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.m-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Pills, chips, buttons ---------- */
+.m-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 0.2em 0.65em;
+  font-size: 0.82em;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.m-pill--plum { color: var(--plum-700); background: var(--plum-100); }
+.m-pill--green { color: #1d6b3f; background: #e4f3ea; }
+.m-pill--amber { color: #85540a; background: #fbefd9; }
+.m-pill--red { color: #a12a2a; background: #fbe6e6; }
+.m-pill--grey { color: var(--slate); background: #f0edf3; }
+
+.m-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  height: 2.3em;
+  padding-inline: 0.9em;
+  color: var(--white);
+  font-size: 0.95em;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--plum-700);
+  border-radius: 999px;
+}
+
+.m-ghost {
+  flex-shrink: 0;
+  padding: 0.25em 0.8em;
+  color: var(--plum-700);
+  font-size: 0.85em;
+  font-weight: 500;
+  border: 1px solid var(--plum-200);
+  border-radius: 999px;
+}
+
+.m-chips {
+  display: flex;
+  gap: 0.5em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The narrowest compact mockup (inside a 320px phone panel) has room for
+   two filter chips, not three. */
+@container stage (max-width: 15.5rem) {
+  .m-chip:nth-child(3) {
+    display: none;
+  }
+}
+
+.m-chip {
+  flex-shrink: 0;
+  padding: 0.35em 0.85em;
+  color: var(--slate);
+  background: var(--white);
+  border: 1px solid var(--m-line);
+  border-radius: 999px;
+}
+
+.m-chip b {
+  margin-left: 0.2em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.m-chip.is-on {
+  color: var(--plum-700);
+  background: var(--plum-100);
+  border-color: transparent;
+}
+
+.m-chip.is-on b {
+  color: inherit;
+}
+
+/* ---------- Panels, tiles, rows ---------- */
+.m-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* rows may shrink; text ellipsizes */
+  align-content: start;
+  min-width: 0;
+  padding: 0.85em 1em;
+  background: var(--white);
+  border: 1px solid var(--m-line);
+  border-radius: 8px;
+}
+
+.m-panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 0.4em;
+  font-weight: 600;
+}
+
+.m-panel__note {
+  padding-bottom: 0.2em;
+  font-size: 0.85em;
+}
+
+.m-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75em;
+}
+
+@container stage (min-width: 36rem) {
+  .m-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1em;
+  }
+}
+
+.m-tile {
+  display: grid;
+  gap: 0.15em;
+  padding: 0.8em 1em;
+  background: var(--white);
+  border: 1px solid var(--m-line);
+  border-radius: 8px;
+}
+
+.m-value {
+  font-size: 1.6em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1em;
+}
+
+@container stage (min-width: 36rem) {
+  .m-cols {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1.25em;
+  }
+
+  .m-cols--meetings {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  }
+}
+
+.m-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 2.5em;
+  border-top: 1px solid var(--m-line);
+}
+
+.m-panel__head + .m-row,
+.m-panel__note + .m-row {
+  border-top: 0;
+}
+
+.m-dot-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  color: var(--plum-600);
+  background: var(--plum-50);
+  border-radius: 50%;
+}
+
+.m-dot-icon .m-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.m-doc {
+  display: grid;
+  min-width: 0;
+  padding-block: 0.35em;
+}
+
+.m-doc .m-muted {
+  font-size: 0.85em;
+}
+
+.m-stat {
+  display: grid;
+  justify-items: end;
+}
+
+.m-stat__value {
+  font-size: 1.3em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tables ---------- */
+.m-table {
+  padding-block: 0.4em;
+}
+
+.m-tr {
+  display: grid;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 2.6em;
+  border-top: 1px solid var(--m-line);
+}
+
+/* Header row: smaller text on the cells, not the row, so the em-based
+   column widths stay identical to the body rows. */
+.m-th {
+  min-height: 2.2em;
+  color: var(--slate);
+  font-weight: 500;
+  border-top: 0;
+}
+
+.m-th > span {
+  font-size: 0.85em;
+}
+
+.m-table--tickets .m-tr {
+  grid-template-columns: 3.4em minmax(0, 1fr) auto;
+}
+
+@container stage (min-width: 36rem) {
+  .m-table--tickets .m-tr {
+    grid-template-columns: 3.4em minmax(0, 2.4fr) minmax(0, 1fr) 5em 6.5em 3.5em;
+  }
+}
+
+.m-table--invoices .m-tr {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.m-table--invoices .m-panel__head + .m-tr {
+  border-top: 0;
+}
+
+@container stage (min-width: 36rem) {
+  .m-table--invoices .m-tr {
+    grid-template-columns: 5.5em minmax(0, 1fr) auto 4em;
+  }
+}
+
+/* ---------- Meetings: day strip, week grid, events ---------- */
+.m-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4em;
+}
+
+.m-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0.55em 0 0.75em;
+  color: var(--slate);
+  font-size: 0.9em;
+  background: var(--white);
+  border: 1px solid var(--m-line);
+  border-radius: 8px;
+}
+
+.m-day.is-on {
+  color: var(--plum-700);
+  font-weight: 600;
+  background: var(--plum-100);
+  border-color: transparent;
+}
+
+.m-day__dot {
+  position: absolute;
+  bottom: 0.3em;
+  width: 0.35em;
+  height: 0.35em;
+  background: var(--plum-500);
+  border-radius: 50%;
+}
+
+.m-bar {
+  flex-shrink: 0;
+  width: 0.25em;
+  height: 1.6em;
+  border-radius: 2px;
+}
+
+.m-bar--plum { background: var(--plum-500); }
+.m-bar--green { background: #2f8a55; }
+.m-bar--amber { background: #c98a1b; }
+
+.m-cal {
+  grid-template-columns: 3.4em repeat(5, minmax(0, 1fr));
+  grid-template-rows: 2em repeat(8, 2.25em);
+  column-gap: 0.3em;
+  padding: 0.6em 0.8em 0.8em;
+  /* Hour lines under the grid, starting below the day header. */
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--m-line) 0 1px,
+      transparent 1px 2.25em
+    )
+    0 2.6em / 100% calc(100% - 3.4em) no-repeat,
+    var(--white);
+}
+
+.m-cal__day {
+  align-self: center;
+  color: var(--slate);
+  font-size: 0.85em;
+  font-weight: 500;
+  text-align: center;
+}
+
+.m-cal__hour {
+  grid-column: 1;
+  padding-top: 0.15em;
+  color: var(--stone);
+  font-size: 0.8em;
+}
+
+.m-event {
+  display: grid;
+  align-content: start;
+  align-self: start;
+  min-width: 0;
+  padding: 0.25em 0.5em;
+  overflow: hidden;
+  font-size: 0.8em;
+  line-height: 1.15;   /* two lines fit a one-hour row exactly */
+  white-space: nowrap;
+  border-left: 3px solid;
+  border-radius: 4px;
+}
+
+.m-event b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.m-event--plum { color: var(--plum-800); background: var(--plum-100); border-color: var(--plum-500); }
+.m-event--green { color: #1d5c37; background: #e4f3ea; border-color: #2f8a55; }
+.m-event--amber { color: #74490a; background: #fbefd9; border-color: #c98a1b; }
