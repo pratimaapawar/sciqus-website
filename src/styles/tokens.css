@@ -5,35 +5,59 @@
    (e.g. the "Larger type" setting) means changing values in ONE place.
    ========================================================================== */
 
+/* Metric-matched fallback for Poppins: while the web font loads, Arial is
+   resized to take up the same space, so text doesn't reflow (no layout
+   shift) when Poppins arrives. */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial');
+  size-adjust: 112.5%;
+  ascent-override: 93%;
+  descent-override: 31%;
+  line-gap-override: 9%;
+}
+
 :root {
-  /* ---- Raw palette (contrast ratios measured against Paper) ---- */
-  --paper: #f4efe6;      /* background */
-  --paper-bright: #fbf8f2; /* card surface, a touch lighter than the page */
-  --ink: #1c1b18;        /* main text, 15:1 */
-  --graphite: #615c52;   /* secondary text, 5.8:1 */
-  --vermilion: #e4472b;  /* accent: large type, shapes, indicators ONLY (3.5:1) */
-  --cobalt: #2d44d8;     /* blueprint lines, focus rings, buttons (6.3:1) */
-  --marker: #f3d35b;     /* highlighter behind ink text (11.7:1) */
-  --plum: #4d2a74;       /* Sciqus brand purple: used sparingly, never beside vermilion */
-  --letterhead: #ffffff; /* header strip: matches the logo's white background exactly */
+  /* ---- Sciqus plum, sampled from the official logo ----
+     The logo's wordmark runs from #4A2A72 (deep) to #6A2A82 (bright).
+     Contrast ratios are measured against white. */
+  --plum-900: #24123a;   /* deepest: pressed states, 16:1 */
+  --plum-800: #3a1d5c;   /* hover on plum buttons, 13:1 */
+  --plum-700: #4a2a72;   /* logo deep end: primary brand colour, 11:1 */
+  --plum-600: #5c2a7a;   /* logo mid: accents and links, 10:1 */
+  --plum-500: #6a2a82;   /* logo bright end: indicators, 9:1 */
+  --plum-200: #ddd0ea;   /* tinted rules and outlines */
+  --plum-100: #efe8f5;   /* selection, soft fills */
+  --plum-50: #f8f5fb;    /* quiet surface */
+
+  /* ---- Neutrals, faintly warmed toward plum so they sit with the brand ---- */
+  --white: #ffffff;
+  --ink: #1a1523;        /* main text, 17:1 */
+  --slate: #5e566a;      /* secondary text, 7:1 */
+  --stone: #8e8699;      /* UI boundaries such as switch tracks, 3.4:1 (WCAG 1.4.11) */
 
   /* ---- Semantic roles: what components actually use ---- */
-  --color-bg: var(--paper);
-  --color-surface: var(--paper-bright);
+  --color-bg: var(--white);
+  --color-surface: var(--plum-50);
   --color-text: var(--ink);
-  --color-muted: var(--graphite);
-  --color-rule: var(--ink);                                   /* strong borders */
-  --color-hairline: color-mix(in srgb, var(--ink) 16%, transparent);
-  --color-accent: var(--vermilion);
-  --color-blueprint: var(--cobalt);
-  --color-brand: var(--plum);
-  --color-highlight: var(--marker);
-  --color-focus: var(--cobalt);
-  --color-scrim: color-mix(in srgb, var(--ink) 45%, transparent);
+  --color-muted: var(--slate);
+  --color-hairline: color-mix(in srgb, var(--ink) 10%, transparent);
+  --color-brand: var(--plum-700);
+  --color-brand-hover: var(--plum-800);
+  --color-brand-press: var(--plum-900);
+  --color-accent: var(--plum-600);
+  --color-on-brand: var(--white);
+  --color-highlight: var(--plum-100);
+  --color-focus: var(--plum-600);
+  --color-scrim: color-mix(in srgb, var(--plum-900) 40%, transparent);
 
-  /* ---- Typography ---- */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Instrument Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Reviewer view: an assessment tool layered over the page, drawn in the
+     bright logo plum so it reads as an overlay without a foreign colour. */
+  --color-annotation: var(--plum-500);
+
+  /* ---- Typography: Poppins throughout ---- */
+  --font-sans: 'Poppins', 'Poppins Fallback', system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Only the Reviewer view's viewport readout uses this, for steady digits. */
   --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
 
   /* Base text scale. The sidebar's "Larger type" setting raises it
@@ -41,43 +65,51 @@
   --text-scale: 1;
 
   /* Fluid type scale: clamp(minimum, preferred, maximum).
-     Text grows smoothly with the viewport instead of jumping at breakpoints. */
-  --step--2: 0.6875rem;                                       /* 11px labels */
+     Text grows smoothly with the viewport instead of jumping at breakpoints.
+     Poppins has a large x-height, so sizes sit a touch below a serif scale. */
+  --step--2: 0.75rem;                                         /* 12px eyebrows */
   --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);     /* small */
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);           /* body */
-  --step-1: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);         /* card titles */
-  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
-  --step-3: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
-  --step-4: clamp(2.75rem, 1.9rem + 4vw, 5.75rem);            /* page title */
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);         /* body */
+  --step-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);     /* lead */
+  --step-2: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);            /* section titles */
+  --step-3: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --step-4: clamp(2.5rem, 1.6rem + 4vw, 5rem);                /* page title */
 
   /* ---- Spacing: one 4px-based scale used everywhere ---- */
-  --space-1: 0.25rem;  /*  4px */
-  --space-2: 0.5rem;   /*  8px */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.5rem;   /* 24px */
-  --space-6: 2rem;     /* 32px */
-  --space-7: 3rem;     /* 48px */
-  --space-8: 4rem;     /* 64px */
-  --space-9: 6rem;     /* 96px */
+  --space-1: 0.25rem;  /*   4px */
+  --space-2: 0.5rem;   /*   8px */
+  --space-3: 0.75rem;  /*  12px */
+  --space-4: 1rem;     /*  16px */
+  --space-5: 1.5rem;   /*  24px */
+  --space-6: 2rem;     /*  32px */
+  --space-7: 3rem;     /*  48px */
+  --space-8: 4rem;     /*  64px */
+  --space-9: 6rem;     /*  96px */
+  --space-10: 8rem;    /* 128px */
   --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);  /* page side padding */
+  --section-gap: clamp(4rem, 2.5rem + 6vw, 8rem); /* vertical rhythm between containers */
 
   /* ---- Structure ---- */
   --header-h: 4rem;          /* 64px on mobile; 80px on desktop (below) */
-  --logo-h: 2.25rem;         /* 36px on mobile; 60px on desktop (below) */
-  --sidebar-w: 16.5rem;
-  --content-max: 82rem;
+  --logo-h: 2.25rem;         /* 36px on mobile; 56px on desktop (below) */
+  --sidebar-w: 15rem;
+  --content-max: 76rem;
   --tap: 2.75rem;            /* 44px minimum touch target */
-  --radius: 2px;             /* printed paper, not app bubbles */
-  --border: 1.5px solid var(--color-rule);
-  --shadow-lift: 6px 6px 0 var(--color-rule);   /* hard offset "print" shadow */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-pill: 999px;
+  --hairline: 1px solid var(--color-hairline);
+  --shadow-drawer: 0 0 0 1px var(--color-hairline), 0 24px 48px -12px rgb(36 18 58 / 0.25);
 
-  /* ---- Motion ---- */
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* ---- Motion (curves from Emil Kowalski's design-engineering notes) ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* entering, feedback */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* moving on screen */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);    /* iOS-like sheet curve */
+  --dur-press: 160ms;
   --dur-fast: 150ms;
-  --dur-base: 300ms;
-  --dur-slow: 600ms;
+  --dur-base: 250ms;
+  --dur-drawer: 400ms;
+  --dur-drawer-exit: 250ms;  /* exits are faster than entrances */
 
   /* ---- Layers ---- */
   --z-header: 50;
@@ -90,7 +122,7 @@
 @media (min-width: 64rem) {
   :root {
     --header-h: 5rem;
-    --logo-h: 3.75rem;
+    --logo-h: 3.5rem;
   }
 }
 

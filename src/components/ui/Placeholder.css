@@ -1,5 +1,5 @@
-/* Temporary placeholder: cobalt "blueprint" hatching so it reads as
-   unfinished by design, not as broken content. */
+/* Temporary placeholder: a quiet plum-tinted panel, clearly labelled, so it
+   reads as "content coming in a later stage", not as broken content. */
 .placeholder {
   display: grid;
   flex: 1;
@@ -7,36 +7,32 @@
   justify-items: center;
   gap: var(--space-3);
   min-height: 12rem;
-  padding: var(--space-5);
+  padding: var(--space-6) var(--space-5);
   text-align: center;
-  color: var(--color-blueprint);
-  border: 1.5px dashed var(--color-blueprint);
-  background: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, var(--cobalt) 7%, transparent) 0 1px,
-    transparent 1px 10px
-  );
+  background: var(--color-surface);
+  border-radius: var(--radius);
 }
 
 .placeholder__flag {
-  padding: var(--space-1) var(--space-2);
-  background: var(--color-blueprint);
-  color: var(--paper);
+  color: var(--color-accent);
 }
 
 .placeholder__req {
-  max-width: 32ch;
-  color: var(--color-text);
+  max-width: 34ch;
   font-size: var(--step--1);
 }
 
 .placeholder__brief {
-  max-width: 34ch;
+  max-width: 36ch;
   color: var(--color-muted);
-  font-size: var(--step--2);
+  font-size: var(--step--1);
+}
+
+.placeholder__key {
+  font-weight: 600;
 }
 
 /* The hero container gets a taller placeholder, matching its final role. */
-.specimen--c1 .placeholder {
+.section--c1 .placeholder {
   min-height: clamp(16rem, 38vw, 26rem);
 }

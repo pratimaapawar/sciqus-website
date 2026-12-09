@@ -13,7 +13,7 @@ Management Solution, built around the message **Manage. Retain. Grow.**
 
 | Requirement | Implementation |
 |---|---|
-| Header at the top | Sticky white "letterhead" header with the official Sciqus logo |
+| Header at the top | Sticky white header with the official Sciqus logo, unmodified |
 | Left sidebar, desktop only | Sticky sidebar ≥ 1024px with scroll-spy section navigation |
 | Hamburger menu on mobile | Below 1024px the sidebar becomes an accessible slide-in drawer |
 | Six containers | `src/data/sections.js` → rendered in a named CSS Grid |
@@ -32,6 +32,13 @@ Management Solution, built around the message **Manage. Retain. Grow.**
 
 Turn on **Reviewer view** in the sidebar to see the live grid, each container's
 assignment label and the current viewport size.
+
+## Design system
+
+Sciqus plum sampled from the official logo (`#4A2A72` → `#6A2A82`) on white, Poppins
+throughout, and an editorial layout: containers are separated by whitespace and a single
+hairline, not boxed in cards. All tokens live in `src/styles/tokens.css`; every text pair
+meets WCAG AA (body text 17.9:1, secondary text 7:1, plum on white 10–11:1).
 
 ## Tech
 
@@ -55,7 +62,7 @@ src/
   hooks/         useMediaQuery, useScrollSpy, useSettings, useViewportSize
   components/
     layout/      Header, Sidebar, Footer, ReviewerBadge
-    ui/          SpecimenCard, ToggleButton, Placeholder
+    ui/          ContainerSection, ToggleButton, Placeholder
   styles/        tokens.css, base.css, layout.css, reviewer.css
 public/assets/brand/sciqus-logo.jpg   official logo, unmodified
 ```

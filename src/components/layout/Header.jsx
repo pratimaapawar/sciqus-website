@@ -42,7 +42,7 @@ export default function Header({ menuOpen, onMenuToggle, menuButtonRef }) {
 
       <p className="product-mark">
         <span className="product-mark__name">AMS</span>
-        <span className="product-mark__desc mono-label">
+        <span className="product-mark__desc eyebrow">
           Account Management Solution
         </span>
       </p>

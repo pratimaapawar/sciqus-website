@@ -28,8 +28,14 @@
   min-width: 0;
   max-width: var(--content-max);
   margin-inline: auto;
-  /* Extra top space so the first card's index tab clears the header. */
-  padding: var(--space-8) var(--gutter);
+  padding: var(--space-7) var(--gutter) var(--space-6);
+}
+
+@media (min-width: 64rem) {
+  .content {
+    padding-top: var(--space-8);
+    padding-inline: var(--space-8);
+  }
 }
 
 .page {
@@ -38,13 +44,14 @@
 }
 
 /* ---------- The six containers ----------
-   Phone: one column, in order 01 → 06. */
-.specimens {
-  --grid-gap-x: var(--space-5);
+   Phone: one column, in order 01 → 06. Containers are separated by
+   whitespace and a single hairline, not by boxes. */
+.sections {
+  --grid-gap-x: var(--space-7);
   --cols: 1;            /* column count, read by Reviewer view's overlay */
   position: relative;   /* anchors that overlay */
   display: grid;
-  gap: var(--space-8) var(--grid-gap-x);  /* tall row gap leaves room for the tabs */
+  gap: var(--section-gap) var(--grid-gap-x);
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'c1'
@@ -58,7 +65,7 @@
 /* Medium: content column at least 640px wide. Introduction and
    Capabilities sit side by side; everything else spans both columns. */
 @container page (min-width: 40rem) {
-  .specimens {
+  .sections {
     --cols: 2;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
@@ -73,7 +80,8 @@
 /* Wide: content column at least 896px wide, the asymmetric 12-column
    editorial grid. Each area name maps to one container. */
 @container page (min-width: 56rem) {
-  .specimens {
+  .sections {
+    --grid-gap-x: var(--space-8);
     --cols: 12;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
@@ -95,17 +103,16 @@
 /* ---------- Footer: concept disclaimer ---------- */
 .site-footer {
   display: grid;
-  gap: var(--space-4);
-  margin-top: var(--space-9);
-  padding-top: var(--space-5);
-  border-top: var(--border);
+  gap: var(--space-3);
+  margin-top: var(--section-gap);
+  padding-top: var(--space-6);
+  border-top: var(--hairline);
   font-size: var(--step--1);
   color: var(--color-muted);
 }
 
 .site-footer__disclaimer {
   max-width: 70ch;
-  color: var(--color-text);
 }
 
 .site-footer__meta {
@@ -113,7 +120,7 @@
   flex-wrap: wrap;
   align-items: center;   /* the 44px-tall link lines up with the text beside it */
   justify-content: space-between;
-  gap: var(--space-2) var(--space-5);
+  gap: 0 var(--space-5);
   max-width: none;
 }
 
@@ -121,5 +128,6 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);   /* comfortable touch target */
-  color: var(--color-text);
+  color: var(--color-accent);
+  font-weight: 500;
 }

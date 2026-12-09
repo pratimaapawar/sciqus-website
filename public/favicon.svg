@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- "Layout, Annotated" mark: an ink frame, a vermilion block and a cobalt guide line -->
-  <rect x="1.5" y="1.5" width="29" height="29" rx="2" fill="#F4EFE6" stroke="#1C1B18" stroke-width="3"/>
-  <rect x="7" y="7" width="8" height="18" fill="#E4472B"/>
-  <rect x="18" y="7" width="7" height="7" fill="#1C1B18"/>
-  <line x1="18" y1="20" x2="25" y2="20" stroke="#2D44D8" stroke-width="3"/>
+  <!-- "Accounts, connected" mark: three linked nodes on Sciqus plum (#4A2A72) -->
+  <rect width="32" height="32" rx="8" fill="#4A2A72"/>
+  <path d="M10 21 L16 10 L22 21 Z" fill="none" stroke="#DDD0EA" stroke-width="1.75" stroke-linejoin="round"/>
+  <circle cx="16" cy="10" r="3" fill="#FFFFFF"/>
+  <circle cx="10" cy="21" r="3" fill="#FFFFFF"/>
+  <circle cx="22" cy="21" r="3" fill="#FFFFFF"/>
 </svg>

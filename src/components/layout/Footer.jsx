@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <p className="site-footer__disclaimer">{disclaimer}</p>
-      <p className="site-footer__meta mono-label">
+      <p className="site-footer__meta eyebrow">
         <span>
           The Sciqus name and logo belong to {product.company}.
         </span>

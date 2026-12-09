@@ -3,7 +3,7 @@ import Header from './components/layout/Header'
 import Sidebar from './components/layout/Sidebar'
 import Footer from './components/layout/Footer'
 import ReviewerBadge from './components/layout/ReviewerBadge'
-import SpecimenCard from './components/ui/SpecimenCard'
+import ContainerSection from './components/ui/ContainerSection'
 import Placeholder from './components/ui/Placeholder'
 import { sections } from './data/sections'
 import { useMediaQuery } from './hooks/useMediaQuery'
@@ -74,14 +74,14 @@ export default function App() {
             the page footer (the "contentinfo" landmark). */}
         <div className="content" inert={drawerOpen}>
           <main id="main" className="page">
-            <div className="specimens">
+            <div className="sections">
               {sections.map((section) => (
-                <SpecimenCard key={section.id} section={section}>
+                <ContainerSection key={section.id} section={section}>
                   <Placeholder
                     requirement={section.requirement}
                     planned={section.planned}
                   />
-                </SpecimenCard>
+                </ContainerSection>
               ))}
             </div>
           </main>

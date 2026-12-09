@@ -1,0 +1,66 @@
+/* ==========================================================================
+   CONTAINER SECTION: the frame shared by all six containers.
+   No border, no background, no shadow: structure comes from type,
+   whitespace and one hairline rule above each section.
+   ========================================================================== */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  padding-top: var(--space-6);
+  border-top: var(--hairline);
+}
+
+/* The hero opens the page, so it needs no rule above it. */
+.section--c1 {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.section__head {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+/* "01  Overview": number in brand plum, label in muted ink. */
+.section__eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--color-muted);
+}
+
+.section__num {
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.section__title {
+  font-size: var(--step-2);
+  max-width: 22ch;
+}
+
+/* The hero's <h1>: the big editorial headline. */
+.section__title--h1 {
+  font-size: var(--step-4);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 14ch;
+}
+
+/* The second half of a headline is set in brand plum, upright. */
+.section__title em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.section__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}

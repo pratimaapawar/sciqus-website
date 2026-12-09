@@ -63,9 +63,9 @@ export default function Sidebar({
         aria-label="Site navigation"
       >
         <nav aria-label="Page sections" className="sidebar__nav">
-          <p className="sidebar__kicker mono-label">Sciqus AMS</p>
+          <p className="sidebar__kicker eyebrow">Sciqus AMS</p>
 
-          {/* --active drives the sliding vermilion bar in CSS. */}
+          {/* --active drives the sliding plum indicator in CSS. */}
           <ol className="toc" style={{ '--active': activeIndex }}>
             {sections.map((section, i) => (
               <li key={section.id}>
@@ -76,14 +76,8 @@ export default function Sidebar({
                   aria-current={section.id === activeId ? 'location' : undefined}
                   onClick={() => onClose({ returnFocus: false })}
                 >
-                  <span className="toc__num mono-label">{section.num}</span>
-                  <span className="toc__text">
-                    <span className="toc__title">{section.nav}</span>
-                    <span className="toc__kind">
-                      {section.title}
-                      {section.titleEm && ` ${section.titleEm}`}
-                    </span>
-                  </span>
+                  <span className="toc__num">{section.num}</span>
+                  <span className="toc__title">{section.nav}</span>
                 </a>
               </li>
             ))}
@@ -91,7 +85,7 @@ export default function Sidebar({
         </nav>
 
         <section className="settings" aria-labelledby="settings-title">
-          <h2 id="settings-title" className="settings__title mono-label">
+          <h2 id="settings-title" className="settings__title eyebrow">
             View settings
           </h2>
           <ToggleButton

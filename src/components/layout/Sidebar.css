@@ -13,26 +13,27 @@
   flex-direction: column;
   gap: var(--space-6);
   width: min(20rem, 86vw);
-  padding: var(--space-5) var(--gutter) var(--space-6);
+  padding: var(--space-6) var(--gutter);
   overflow-y: auto;
   overscroll-behavior: contain;   /* scrolling the drawer never scrolls the page */
-  background: var(--color-bg);
-  border-right: var(--border);
+  background: var(--white);
+  box-shadow: var(--shadow-drawer);
 
-  /* Closed: parked off-screen to the left. `visibility` switches AFTER the
-     slide-out finishes (delay = slide duration) so the exit animation shows. */
+  /* Closed: parked off-screen to the left. Exit is quicker than entry.
+     `visibility` switches AFTER the slide-out finishes (delay = exit
+     duration) so the exit animation is seen. */
   transform: translateX(-100%);
   visibility: hidden;
   transition:
-    transform var(--dur-base) var(--ease-out),
-    visibility 0s linear var(--dur-base);
+    transform var(--dur-drawer-exit) var(--ease-out),
+    visibility 0s linear var(--dur-drawer-exit);
 }
 
 .sidebar[data-open='true'] {
   transform: translateX(0);
   visibility: visible;
   transition:
-    transform var(--dur-base) var(--ease-out),
+    transform var(--dur-drawer) var(--ease-drawer),
     visibility 0s;
 }
 
@@ -44,22 +45,24 @@
   background: var(--color-scrim);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--dur-base) var(--ease-out);
+  transition: opacity var(--dur-drawer-exit) ease;
 }
 
 .scrim[data-open='true'] {
   opacity: 1;
   pointer-events: auto;
+  transition-duration: var(--dur-drawer);
 }
 
-/* ---------- Desktop: permanent sticky column ---------- */
+/* ---------- Desktop: permanent sticky column, no chrome at all ---------- */
 @media (min-width: 64rem) {
   .sidebar {
     position: sticky;
     z-index: auto;
     width: auto;
     height: calc(100dvh - var(--header-h));
-    padding: var(--space-6) var(--space-5);
+    padding: var(--space-8) var(--space-5) var(--space-6) var(--gutter);
+    box-shadow: none;
     transform: none;
     visibility: visible;
     transition: none;
@@ -72,27 +75,28 @@
 
 /* ---------- Table of contents ---------- */
 .sidebar__kicker {
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
   color: var(--color-muted);
 }
 
 .toc {
-  --item-h: 3.25rem;
+  --item-h: var(--tap);
   position: relative;
-  border-left: 1px solid var(--color-hairline);
+  border-left: var(--hairline);
 }
 
-/* The sliding vermilion bar: one element, moved by --active (0–5). */
+/* The sliding plum indicator: one element, moved by --active (0–5).
+   It travels on screen, so it uses the ease-in-out curve. */
 .toc::before {
   content: '';
   position: absolute;
   top: 0;
-  left: -2px;
-  width: 3px;
+  left: -1px;
+  width: 2px;
   height: var(--item-h);
-  background: var(--color-accent);
+  background: var(--color-brand);
   transform: translateY(calc(var(--active, 0) * var(--item-h)));
-  transition: transform var(--dur-base) var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-in-out);
 }
 
 .toc__link {
@@ -101,49 +105,33 @@
   gap: var(--space-3);
   height: var(--item-h);
   padding-inline: var(--space-4) var(--space-2);
-  text-decoration: none;
   color: var(--color-muted);
-  transition: color var(--dur-fast) linear;
+  font-size: var(--step--1);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
 }
 
-.toc__link:hover,
+@media (hover: hover) and (pointer: fine) {
+  .toc__link:hover {
+    color: var(--color-text);
+  }
+}
+
 .toc__link[aria-current] {
-  color: var(--color-text);
+  color: var(--color-brand);
+  font-weight: 500;
 }
 
 .toc__num {
   flex-shrink: 0;
-}
-
-.toc__link[aria-current] .toc__num {
-  color: var(--color-accent);
-  font-weight: 700;
-}
-
-.toc__text {
-  display: grid;
-  min-width: 0;
-  line-height: 1.25;
+  width: 1.5em;
+  font-size: var(--step--2);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
 }
 
 .toc__title {
   overflow: hidden;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 550;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  transition: font-variation-settings var(--dur-base) var(--ease-out);
-}
-
-.toc__link:hover .toc__title {
-  font-variation-settings: 'SOFT' 100;
-}
-
-.toc__kind {
-  overflow: hidden;
-  font-size: var(--step--2);
-  color: var(--color-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -153,13 +141,12 @@
   display: grid;
   gap: var(--space-1);
   margin-top: auto;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-hairline);
+  padding-top: var(--space-5);
+  border-top: var(--hairline);
 }
 
 .settings__title {
   margin-bottom: var(--space-1);
-  font-family: var(--font-mono);
   color: var(--color-muted);
 }
 

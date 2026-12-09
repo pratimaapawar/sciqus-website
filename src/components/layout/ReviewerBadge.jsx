@@ -16,7 +16,7 @@ export default function ReviewerBadge() {
   const { width, height } = useViewportSize()
 
   return (
-    <p className="reviewer-badge mono-label" aria-live="off">
+    <p className="reviewer-badge eyebrow" aria-live="off">
       <span className="reviewer-badge__dot" aria-hidden="true" />
       Viewport {width} × {height}px
       <span className="reviewer-badge__layout">{layoutLabel(width)}</span>

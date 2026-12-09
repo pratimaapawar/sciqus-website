@@ -4,7 +4,7 @@
 
   id          → HTML id and CSS grid-area name (c1–c6)
   nav         → short label in the sidebar and on the card's index tab
-  title       → the container's heading (titleEm is set in italic vermilion)
+  title       → the container's heading (titleEm is set in brand plum)
   assignment  → which assignment requirement it fulfils (shown in Reviewer view)
   requirement → the brief's wording, shown while the container is a placeholder
   planned     → what the finished container will contain

@@ -7,12 +7,12 @@ import './Placeholder.css'
 export default function Placeholder({ requirement, planned }) {
   return (
     <div className="placeholder">
-      <p className="placeholder__flag mono-label">Placeholder</p>
+      <p className="placeholder__flag eyebrow">Placeholder</p>
       <p className="placeholder__req">
-        <span className="mono-label">Planned:</span> {planned}
+        <span className="placeholder__key">Planned:</span> {planned}
       </p>
       <p className="placeholder__brief">
-        <span className="mono-label">Brief:</span> {requirement}
+        <span className="placeholder__key">Brief:</span> {requirement}
       </p>
     </div>
   )
