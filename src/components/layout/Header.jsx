@@ -1,20 +1,16 @@
-import { useViewportSize } from '../../hooks/useViewportSize'
 import './Header.css'
 
-// Same breakpoints as the CSS, used only to name the current device class.
-function deviceLabel(width) {
-  if (width >= 1024) return 'Desktop'
-  if (width >= 768) return 'Tablet'
-  return 'Mobile'
-}
-
+/*
+  White "letterhead" header.
+  The official Sciqus logo is a JPG on a white background (it has no
+  transparency), so the header itself is white: the logo sits on it
+  seamlessly, unaltered, at its original proportions.
+*/
 export default function Header({ menuOpen, onMenuToggle, menuButtonRef }) {
-  const { width, height } = useViewportSize()
-
   return (
     <header className="site-header">
-      {/* Hamburger: visible below 1024px only (CSS). It is a "disclosure"
-          button: aria-expanded tells screen readers whether the menu is open. */}
+      {/* Hamburger: visible below 1024px only (CSS). A "disclosure" button:
+          aria-expanded tells screen readers whether the menu is open. */}
       <button
         ref={menuButtonRef}
         type="button"
@@ -31,24 +27,30 @@ export default function Header({ menuOpen, onMenuToggle, menuButtonRef }) {
         </span>
       </button>
 
-      <a className="wordmark" href="#top">
-        <span className="wordmark__mark" aria-hidden="true" />
-        Layout, <em>Annotated</em>
+      <a className="brand" href="#top">
+        {/* width/height = the file's real pixel size. The browser reserves
+            the right space before the image loads (no layout jump), and CSS
+            sets only the height, so the proportions can never distort. */}
+        <img
+          className="brand__logo"
+          src="/assets/brand/sciqus-logo.jpg"
+          width="702"
+          height="355"
+          alt="Sciqus, Innovation at core"
+        />
       </a>
 
-      {/* Live readout: real numbers from the browser, updated on resize.
-          aria-hidden because a constantly changing number would be noise
-          for screen-reader users; it is a visual demonstration only. */}
-      <p className="readout mono-label" aria-hidden="true">
-        <span className="readout__dot" />
-        <span className="readout__label">Viewport</span>
-        <span className="readout__size">
-          {width}
-          <span className="readout__height"> × {height}</span>
-          px
+      <p className="product-mark">
+        <span className="product-mark__name">AMS</span>
+        <span className="product-mark__desc mono-label">
+          Account Management Solution
         </span>
-        <span className="readout__device">{deviceLabel(width)}</span>
       </p>
+
+      <a className="header-cta" href="#c5">
+        <span className="header-cta__long">Book a demo</span>
+        <span className="header-cta__short">Demo</span>
+      </a>
     </header>
   )
 }

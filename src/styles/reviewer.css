@@ -1,0 +1,75 @@
+/* ==========================================================================
+   REVIEWER VIEW: for assignment evaluators.
+   Switched on from the sidebar; sets data-reviewer="on" on <html>.
+   Shows the layout grid, each container's assignment label, and a live
+   viewport readout. Everything here is hidden when the setting is off.
+   ========================================================================== */
+
+/* Assignment label on each card ("Container 01 · Image carousel").
+   display:none also hides it from screen readers while the view is off. */
+.specimen__assignment {
+  display: none;
+}
+
+:root[data-reviewer='on'] .specimen__assignment {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  color: var(--paper);
+  background: var(--cobalt);
+}
+
+/* Dashed blueprint outline around every container. */
+:root[data-reviewer='on'] .specimen {
+  outline: 1.5px dashed var(--cobalt);
+  outline-offset: 6px;
+}
+
+/* Column overlay: tinted stripes that match the live grid exactly.
+   --cols and --grid-gap-x come from layout.css, set by the same container
+   queries that set the real grid (so they are NOT redeclared here: this
+   file loads later and would override them). */
+:root[data-reviewer='on'] .specimens::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;   /* the overlay never blocks clicks */
+  --col: calc((100% - (var(--cols) - 1) * var(--grid-gap-x)) / var(--cols));
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--cobalt) 9%, transparent) 0 var(--col),
+    transparent var(--col) calc(var(--col) + var(--grid-gap-x))
+  );
+}
+
+/* Floating live viewport readout. */
+.reviewer-badge {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-reviewer);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;   /* digits don't jiggle while resizing */
+  pointer-events: none;
+}
+
+.reviewer-badge__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--marker);
+  border-radius: 50%;
+}
+
+.reviewer-badge__layout {
+  color: var(--marker);
+}

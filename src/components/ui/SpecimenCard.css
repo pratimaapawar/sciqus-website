@@ -51,6 +51,21 @@
   font-size: var(--step-2);
 }
 
+/* The hero's <h1>: the big editorial headline. */
+.specimen__title--h1 {
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'SOFT' 50;
+}
+
+.specimen__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
 .specimen__body {
   display: flex;
   flex: 1;

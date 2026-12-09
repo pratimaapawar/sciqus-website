@@ -1,8 +1,8 @@
 /* ==========================================================================
    DESIGN TOKENS
    Every colour, font, size and timing used on the site lives here.
-   Components only ever reference these variables, so a theme change
-   (e.g. "Night edition") means swapping values in ONE place.
+   Components only ever reference these variables, so a design change
+   (e.g. the "Larger type" setting) means changing values in ONE place.
    ========================================================================== */
 
 :root {
@@ -14,6 +14,8 @@
   --vermilion: #e4472b;  /* accent: large type, shapes, indicators ONLY (3.5:1) */
   --cobalt: #2d44d8;     /* blueprint lines, focus rings, buttons (6.3:1) */
   --marker: #f3d35b;     /* highlighter behind ink text (11.7:1) */
+  --plum: #4d2a74;       /* Sciqus brand purple: used sparingly, never beside vermilion */
+  --letterhead: #ffffff; /* header strip: matches the logo's white background exactly */
 
   /* ---- Semantic roles: what components actually use ---- */
   --color-bg: var(--paper);
@@ -24,6 +26,7 @@
   --color-hairline: color-mix(in srgb, var(--ink) 16%, transparent);
   --color-accent: var(--vermilion);
   --color-blueprint: var(--cobalt);
+  --color-brand: var(--plum);
   --color-highlight: var(--marker);
   --color-focus: var(--cobalt);
   --color-scrim: color-mix(in srgb, var(--ink) 45%, transparent);
@@ -33,8 +36,8 @@
   --font-body: 'Instrument Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
 
-  /* "Larger type" (Button B, a later stage) changes only this number.
-     Everything is sized in rem, so the whole site scales from it. */
+  /* Base text scale. The sidebar's "Larger type" setting raises it
+     (see the rule at the bottom of this file). */
   --text-scale: 1;
 
   /* Fluid type scale: clamp(minimum, preferred, maximum).
@@ -60,7 +63,8 @@
   --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);  /* page side padding */
 
   /* ---- Structure ---- */
-  --header-h: 4rem;
+  --header-h: 4rem;          /* 64px on mobile; 80px on desktop (below) */
+  --logo-h: 2.25rem;         /* 36px on mobile; 60px on desktop (below) */
   --sidebar-w: 16.5rem;
   --content-max: 82rem;
   --tap: 2.75rem;            /* 44px minimum touch target */
@@ -79,4 +83,19 @@
   --z-header: 50;
   --z-scrim: 60;
   --z-drawer: 70;
+  --z-reviewer: 90;
+}
+
+/* Desktop: taller letterhead so the logo's tagline is more readable. */
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 5rem;
+    --logo-h: 3.75rem;
+  }
+}
+
+/* "Larger type" setting: everything is sized in rem, so one number
+   scales the whole site by 12.5%. */
+:root[data-text-size='large'] {
+  --text-scale: 1.125;
 }

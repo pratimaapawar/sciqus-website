@@ -1,15 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { sections } from '../../data/sections'
+import ToggleButton from '../ui/ToggleButton'
 import './Sidebar.css'
-
-const swatches = [
-  { name: 'Paper', hex: '#F4EFE6' },
-  { name: 'Ink', hex: '#1C1B18' },
-  { name: 'Graphite', hex: '#615C52' },
-  { name: 'Vermilion', hex: '#E4472B' },
-  { name: 'Cobalt', hex: '#2D44D8' },
-  { name: 'Marker', hex: '#F3D35B' },
-]
 
 /*
   ONE component, two behaviours:
@@ -23,7 +15,14 @@ const swatches = [
   - Escape closes it and returns focus to the hamburger.
   - Clicking a link or the dimmed backdrop closes it.
 */
-export default function Sidebar({ isDesktop, drawerOpen, activeId, onClose }) {
+export default function Sidebar({
+  isDesktop,
+  drawerOpen,
+  activeId,
+  onClose,
+  settings,
+  onToggleSetting,
+}) {
   const firstLinkRef = useRef(null)
   const activeIndex = Math.max(
     0,
@@ -63,8 +62,8 @@ export default function Sidebar({ isDesktop, drawerOpen, activeId, onClose }) {
         inert={!isDesktop && !drawerOpen}
         aria-label="Site navigation"
       >
-        <nav aria-label="Containers" className="sidebar__nav">
-          <p className="sidebar__kicker mono-label">Contents</p>
+        <nav aria-label="Page sections" className="sidebar__nav">
+          <p className="sidebar__kicker mono-label">Sciqus AMS</p>
 
           {/* --active drives the sliding vermilion bar in CSS. */}
           <ol className="toc" style={{ '--active': activeIndex }}>
@@ -79,8 +78,11 @@ export default function Sidebar({ isDesktop, drawerOpen, activeId, onClose }) {
                 >
                   <span className="toc__num mono-label">{section.num}</span>
                   <span className="toc__text">
-                    <span className="toc__title">{section.title}</span>
-                    <span className="toc__kind">{section.kind}</span>
+                    <span className="toc__title">{section.nav}</span>
+                    <span className="toc__kind">
+                      {section.title}
+                      {section.titleEm && ` ${section.titleEm}`}
+                    </span>
                   </span>
                 </a>
               </li>
@@ -88,26 +90,24 @@ export default function Sidebar({ isDesktop, drawerOpen, activeId, onClose }) {
           </ol>
         </nav>
 
-        <section className="colophon" aria-labelledby="colophon-title">
-          <h2 id="colophon-title" className="colophon__title mono-label">
-            Colophon
+        <section className="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title" className="settings__title mono-label">
+            View settings
           </h2>
-          <ul className="colophon__swatches">
-            {swatches.map((s) => (
-              <li key={s.name} className="swatch">
-                <span
-                  className="swatch__chip"
-                  style={{ background: s.hex }}
-                  aria-hidden="true"
-                />
-                <span className="swatch__name">{s.name}</span>
-                <span className="swatch__hex">{s.hex}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="colophon__fonts">
-            Set in <span className="colophon__display">Fraunces</span> and
-            Instrument Sans.
+          <ToggleButton
+            label="Larger type"
+            hint="Scales all text up by 12.5%"
+            pressed={settings.largeText}
+            onToggle={() => onToggleSetting('largeText')}
+          />
+          <ToggleButton
+            label="Reviewer view"
+            hint="Shows the grid and assignment labels"
+            pressed={settings.reviewer}
+            onToggle={() => onToggleSetting('reviewer')}
+          />
+          <p className="settings__note">
+            Concept site for a Sciqus frontend assignment.
           </p>
         </section>
       </aside>

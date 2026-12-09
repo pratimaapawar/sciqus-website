@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Header from './components/layout/Header'
 import Sidebar from './components/layout/Sidebar'
-import Masthead from './components/layout/Masthead'
+import Footer from './components/layout/Footer'
+import ReviewerBadge from './components/layout/ReviewerBadge'
 import SpecimenCard from './components/ui/SpecimenCard'
 import Placeholder from './components/ui/Placeholder'
 import { sections } from './data/sections'
 import { useMediaQuery } from './hooks/useMediaQuery'
 import { useScrollSpy } from './hooks/useScrollSpy'
+import { useSettings } from './hooks/useSettings'
 
 const sectionIds = sections.map((s) => s.id)
 
@@ -16,6 +18,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
   const activeId = useScrollSpy(sectionIds)
+  const [settings, toggleSetting] = useSettings()
 
   // When the layout switches to desktop, forget the open menu, so narrowing
   // the window again doesn't pop the drawer back open. (React's documented
@@ -61,27 +64,33 @@ export default function App() {
           drawerOpen={drawerOpen}
           activeId={activeId}
           onClose={closeMenu}
+          settings={settings}
+          onToggleSetting={toggleSetting}
         />
 
         {/* While the drawer is open, the page behind it is `inert`:
-            no clicks, no Tab focus, hidden from screen readers. */}
-        <main id="main" className="page" inert={drawerOpen}>
-          <Masthead />
+            no clicks, no Tab focus, hidden from screen readers.
+            The footer sits OUTSIDE <main> so screen readers expose it as
+            the page footer (the "contentinfo" landmark). */}
+        <div className="content" inert={drawerOpen}>
+          <main id="main" className="page">
+            <div className="specimens">
+              {sections.map((section) => (
+                <SpecimenCard key={section.id} section={section}>
+                  <Placeholder
+                    requirement={section.requirement}
+                    planned={section.planned}
+                  />
+                </SpecimenCard>
+              ))}
+            </div>
+          </main>
 
-          <div className="specimens">
-            {sections.map((section) => (
-              <SpecimenCard key={section.id} section={section}>
-                <Placeholder requirement={section.requirement} />
-              </SpecimenCard>
-            ))}
-          </div>
-
-          <footer className="site-footer mono-label">
-            <span>Layout, Annotated · Sciqus frontend task</span>
-            <span>React + Vite · hand-written CSS · no UI library</span>
-          </footer>
-        </main>
+          <Footer />
+        </div>
       </div>
+
+      {settings.reviewer && <ReviewerBadge />}
     </>
   )
 }

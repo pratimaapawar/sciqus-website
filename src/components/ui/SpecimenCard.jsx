@@ -2,14 +2,16 @@ import './SpecimenCard.css'
 
 /*
   The shared frame for all six containers: the "specimen" look.
-  It renders the index-card tab ("01 · Image carousel"), the title,
-  and whatever content the container passes in as children.
+  It renders the index-card tab ("01 · Overview"), the heading, an
+  assignment label (visible only in Reviewer view), and the content.
 
   aria-labelledby links the <section> to its heading, so screen readers
-  announce each container by name ("Grids, found, region").
+  announce each container by name.
 */
 export default function SpecimenCard({ section, children }) {
-  const { id, num, kind, title } = section
+  const { id, num, nav, title, titleEm, headingLevel = 2, assignment } = section
+  // The hero uses <h1>, every other container <h2>.
+  const Heading = `h${headingLevel}`
 
   return (
     <section
@@ -19,11 +21,26 @@ export default function SpecimenCard({ section, children }) {
     >
       <p className="specimen__tab mono-label">
         <span className="specimen__num">{num}</span>
-        <span>{kind}</span>
+        <span>{nav}</span>
       </p>
-      <h2 id={`${id}-title`} className="specimen__title">
+
+      <p className="specimen__assignment mono-label">
+        Container {num} · {assignment}
+      </p>
+
+      <Heading
+        id={`${id}-title`}
+        className={`specimen__title specimen__title--h${headingLevel}`}
+      >
         {title}
-      </h2>
+        {titleEm && (
+          <>
+            {' '}
+            <em>{titleEm}</em>
+          </>
+        )}
+      </Heading>
+
       <div className="specimen__body">{children}</div>
     </section>
   )

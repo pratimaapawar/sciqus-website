@@ -2,7 +2,7 @@
    LAYOUT: the page skeleton.
 
    Breakpoints (mobile-first: base styles are for phones, then we add):
-     < 1024px   header + hamburger, sidebar becomes a slide-in drawer
+     < 1024px   letterhead header + hamburger, sidebar becomes a drawer
      >= 1024px  sidebar sits permanently on the left (64rem)
 
    The six-container grid responds to the width of <main> itself (a CSS
@@ -22,71 +22,29 @@
   }
 }
 
-/* ---------- Main content column ---------- */
+/* ---------- Content column: <main> + <footer> ---------- */
+.content {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  /* Extra top space so the first card's index tab clears the header. */
+  padding: var(--space-8) var(--gutter);
+}
+
 .page {
   container-type: inline-size;   /* lets children ask "how wide is <main>?" */
   container-name: page;
-  width: 100%;
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding: var(--space-6) var(--gutter) var(--space-8);
 }
 
-/* ---------- Masthead (page title block) ---------- */
-.masthead {
-  display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-4) var(--space-8);
-}
-
-.masthead__kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  max-width: none;   /* override the 65ch paragraph limit: this is a label line */
-  color: var(--color-muted);
-}
-
-.masthead__kicker span + span::before {
-  content: '/';
-  margin-right: var(--space-3);
-  color: var(--color-accent);
-}
-
-.masthead__title {
-  font-size: var(--step-4);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  font-variation-settings: 'SOFT' 50;
-}
-
-.masthead__title em {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--color-accent);
-}
-
-.masthead__dek {
-  font-size: var(--step-1);
-  line-height: 1.4;
-  max-width: 38ch;
-}
-
-/* Handwritten-feeling margin note: the "annotated" voice. */
-.masthead__note {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  max-width: none;
-  color: var(--color-blueprint);
-}
-
-/* ---------- The six containers ---------- */
+/* ---------- The six containers ----------
+   Phone: one column, in order 01 → 06. */
 .specimens {
+  --grid-gap-x: var(--space-5);
+  --cols: 1;            /* column count, read by Reviewer view's overlay */
+  position: relative;   /* anchors that overlay */
   display: grid;
-  gap: var(--space-8) var(--space-5);   /* tall row gap leaves room for label tabs */
+  gap: var(--space-8) var(--grid-gap-x);  /* tall row gap leaves room for the tabs */
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'c1'
@@ -97,14 +55,17 @@
     'c6';
 }
 
-/* Medium: content column at least 640px wide, two columns. */
+/* Medium: content column at least 640px wide. Introduction and
+   Capabilities sit side by side; everything else spans both columns. */
 @container page (min-width: 40rem) {
   .specimens {
+    --cols: 2;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       'c1 c1'
       'c2 c3'
-      'c4 c5'
+      'c4 c4'
+      'c5 c5'
       'c6 c6';
   }
 }
@@ -113,10 +74,12 @@
    editorial grid. Each area name maps to one container. */
 @container page (min-width: 56rem) {
   .specimens {
+    --cols: 12;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
-      'c1 c1 c1 c1 c1 c1 c1 c1 c2 c2 c2 c2'
-      'c3 c3 c3 c3 c3 c4 c4 c4 c4 c4 c4 c4'
+      'c1 c1 c1 c1 c1 c1 c1 c1 c1 c1 c1 c1'
+      'c2 c2 c2 c2 c2 c3 c3 c3 c3 c3 c3 c3'
+      'c4 c4 c4 c4 c4 c4 c4 c4 c4 c4 c4 c4'
       'c5 c5 c5 c5 c6 c6 c6 c6 c6 c6 c6 c6';
   }
 }
@@ -129,14 +92,34 @@
 #c5 { grid-area: c5; }
 #c6 { grid-area: c6; }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer: concept disclaimer ---------- */
 .site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-3);
+  display: grid;
+  gap: var(--space-4);
   margin-top: var(--space-9);
   padding-top: var(--space-5);
   border-top: var(--border);
+  font-size: var(--step--1);
   color: var(--color-muted);
+}
+
+.site-footer__disclaimer {
+  max-width: 70ch;
+  color: var(--color-text);
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;   /* the 44px-tall link lines up with the text beside it */
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  max-width: none;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);   /* comfortable touch target */
+  color: var(--color-text);
 }

@@ -5,10 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Layout, Annotated: a responsive study in six containers, built with React and hand-written CSS for the Sciqus frontend task."
+      content="Accounts, Connected: a concept website for Sciqus AMS, created for a Sciqus frontend assignment. Not the official Sciqus website."
     />
-    <meta name="theme-color" content="#F4EFE6" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Apply saved view settings before the first paint, so the page
+         doesn't visibly jump when React starts. Mirrors useSettings.js. -->
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('ams-settings')) || {}
+        if (s.largeText) document.documentElement.dataset.textSize = 'large'
+        if (s.reviewer) document.documentElement.dataset.reviewer = 'on'
+      } catch (e) {}
+    </script>
 
     <!-- Fonts: Fraunces (display) + Instrument Sans (body), loaded from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
     />
 
-    <title>Layout, Annotated · Sciqus Frontend Task</title>
+    <title>Sciqus AMS · Accounts, Connected (concept)</title>
   </head>
   <body>
     <div id="root"></div>
