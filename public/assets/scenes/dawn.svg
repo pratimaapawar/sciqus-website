@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <!--
+    "Dawn": the world the hero's product window sits in (Sciqus AMS concept site).
+    Original illustration drawn for this site: layered ridges under a lilac
+    dawn sky, with a path that starts at the horizon. Static: it is painted
+    once by the browser and never animates.
+  -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9e4f5"/>
+      <stop offset="0.38" stop-color="#e4dcf2"/>
+      <stop offset="0.6" stop-color="#ead9ea"/>
+      <stop offset="0.72" stop-color="#f2e1e6"/>
+      <stop offset="0.8" stop-color="#f6ebec"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.18" stop-color="#fdf6f7" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#f6e4ec" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f2e1ea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wisp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6cbe9"/>
+      <stop offset="1" stop-color="#cbbde4"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7a5dc"/>
+      <stop offset="1" stop-color="#a28ed0"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a70c3"/>
+      <stop offset="1" stop-color="#6f53aa"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#55378a"/>
+      <stop offset="1" stop-color="#3f2366"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4eef8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f4eef8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f4eef8" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Paper grain, so the flat fills read as paint. -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0 0.26  0 0 0 0.09 0"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- the low sun and its glow -->
+  <ellipse cx="1080" cy="610" rx="420" ry="300" fill="url(#sun)"/>
+  <circle cx="1080" cy="612" r="46" fill="#fffafb" opacity="0.9"/>
+
+  <!-- high wisps of cloud -->
+  <ellipse cx="380" cy="230" rx="300" ry="34" fill="url(#wisp)"/>
+  <ellipse cx="1250" cy="170" rx="360" ry="28" fill="url(#wisp)"/>
+  <ellipse cx="820" cy="330" rx="240" ry="22" fill="url(#wisp)"/>
+
+  <!-- far ridge -->
+  <path fill="url(#far)" d="M0 655 C 120 628 210 600 330 612 C 450 624 520 586 640 590 C 770 594 830 636 960 630 C 1080 624 1150 600 1270 606 C 1390 612 1480 640 1600 628 L1600 1000 L0 1000 Z"/>
+  <rect y="600" width="1600" height="130" fill="url(#mist)"/>
+
+  <!-- middle ridge -->
+  <path fill="url(#mid)" d="M0 716 C 140 690 260 668 380 684 C 520 702 600 722 740 708 C 880 694 960 664 1100 672 C 1240 680 1330 716 1460 712 C 1530 710 1570 702 1600 698 L1600 1000 L0 1000 Z"/>
+  <rect y="690" width="1600" height="110" fill="url(#mist)" opacity="0.7"/>
+
+  <!-- near ridge -->
+  <path fill="url(#near)" d="M0 806 C 110 780 230 764 370 776 C 520 790 590 818 730 812 C 870 806 980 770 1120 772 C 1260 774 1350 806 1470 804 C 1530 803 1570 796 1600 792 L1600 1000 L0 1000 Z"/>
+
+  <!-- the path: it starts at the horizon and comes toward us -->
+  <path fill="none" stroke="#d9ccfa" stroke-width="3" stroke-linecap="round" opacity="0.85" d="M1036 712 C 1010 740 1060 760 1020 786 C 980 812 900 818 880 850 C 860 882 940 900 900 940 C 870 970 800 985 760 1000"/>
+
+  <!-- front ridge -->
+  <path fill="url(#front)" d="M0 900 C 160 872 300 860 450 874 C 600 888 700 912 860 906 C 1020 900 1130 868 1280 872 C 1420 876 1520 900 1600 894 L1600 1000 L0 1000 Z"/>
+
+  <rect width="1600" height="1000" filter="url(#grain)"/>
+</svg>

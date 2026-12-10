@@ -1,93 +1,134 @@
 /* ==========================================================================
    CONTAINER SECTION: the frame shared by all six containers.
-   Each container is its own panel, as in the assignment wireframe: white,
-   a whisper-thin plum border, a soft low shadow, generous padding. Inside
-   the panel, structure comes from type and whitespace, not more boxes.
+   Each container is a window onto the same painted world (Scene), at its
+   own hour: the scene fills the window, and the words stand in it. Windows
+   have square-ish corners and no border or shadow: the gingham page shows
+   between them like the mount around a set of prints.
 
    Each panel is also a size container named `section`, so everything in
    it (headings, the hero, the carousel) adapts to the PANEL's width, not
-   the window's: the same component works at 2:1:1, full width or stacked.
+   the window's: the same component works at 5:3:4, full width or stacked.
    ========================================================================== */
 
 .section {
   container: section / inline-size;
+  position: relative;
+  isolation: isolate;          /* the world stays behind this window's content */
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
   min-width: 0;
-  padding: clamp(1.25rem, 0.9rem + 0.8vw, 1.75rem);
-  background: var(--color-panel);
-  border: var(--panel-border);
+  padding: clamp(1.25rem, 0.8rem + 1.2vw, 2.25rem);
+  overflow: hidden;            /* the world is cropped to the window */
+  color: var(--color-text);
+  background: var(--frame);    /* shows only until the scene has painted */
   border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-panel);
+}
+
+/* Light words on a dark scene (dawn, dusk, night). */
+.section[data-tone='light'] {
+  color: var(--white);
+}
+
+/* The world behind the window's content. */
+.section__world {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* A little taller than the window, so the slow parallax drift
+   (story/useReveal.js) never shows an edge. */
+.section__world > .scene {
+  position: absolute;
+  top: -6%;
+  left: 0;
+  width: 100%;
+  height: 112%;
+  max-width: none;
+  will-change: transform;
 }
 
 .section__head {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   justify-items: start;
 }
 
-/* "01  Overview": number in brand plum, label in muted ink. */
-.section__eyebrow {
+/* Chapters 02–06: number and name above the heading, the number marked
+   by the lantern's amber. */
+.section__chapter {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  color: var(--color-muted);
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-.section__num {
-  color: var(--color-accent);
+.section__chapter-num {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-variant-numeric: tabular-nums;
 }
 
+.section__chapter-num::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--amber);
+}
+
+/* Chapter headings: the display face, a little condensed, set tight;
+   large, as each chapter is a full window. */
 .section__title {
-  /* Sized by the panel (cqi = 1% of its width): a narrow 1:1:1 panel gets
-     a compact heading, a full-width one a larger heading. */
-  font-size: clamp(1.375rem, 1rem + 3.5cqi, 2.25rem);
-  max-width: 22ch;
+  font-size: clamp(2.25rem, 1.2rem + 4.2cqi, 4.5rem);
+  font-weight: 750;
+  font-stretch: 90%;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  max-width: 14em;     /* in em, not ch: ch differs between the web font and its fallback */
 }
 
-/* The hero's <h1>: the big editorial headline. */
+/* The hero's <h1>: the largest type on the page, and the only place it
+   is this large. */
 .section__title--h1 {
-  font-size: clamp(2.25rem, 0.5rem + 8.5cqi, 4.5rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  max-width: 14ch;
+  font-size: clamp(2.75rem, 1rem + 9.2cqi, 3.75rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  max-width: none;
 }
 
-/* The second half of a headline is set in brand plum, upright. */
+/* A heading split into lines (the hero): each line is revealed from
+   behind its own edge in the opening. */
+.section__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;     /* room for descenders inside the mask */
+  margin-bottom: -0.08em;
+}
+
+.section__line-in {
+  display: block;
+}
+
+/* An optional second line under a heading, in the quieter voice. */
 .section__title em {
+  display: block;
   font-style: normal;
-  color: var(--color-accent);
+  opacity: 0.75;
 }
 
-/* Optional intro beside the heading (used by the hero). Stacked below the
-   heading unless the PANEL is at least 52rem wide, which happens only when
-   Container 1 spans the full two-column row (about 1180–1279px). In the
-   2:1:1 wireframe row it always stacks. */
 .section__intro {
   display: grid;
   gap: var(--space-5);
   justify-items: start;
-}
-
-@container section (min-width: 52rem) {
-  .section__head--split {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: var(--space-8);
-    align-items: end;
-  }
-
-  .section__head--split > .section__eyebrow,
-  .section__head--split > .section__assignment {
-    grid-column: 1 / -1;
-  }
-
-  .section__head--split > .section__intro {
-    padding-bottom: 0.4em;   /* sits on the headline's baseline, not its descenders */
-  }
 }
 
 .section__body {

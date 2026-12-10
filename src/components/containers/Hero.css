@@ -1,90 +1,344 @@
 /* ==========================================================================
-   HERO (Container 01): lead, call to action, and the entrance.
+   HERO (Container 01, "Scattered"): the dawn world, the words in its sky,
+   the product standing on its land, and the controls on the dark ground.
    ========================================================================== */
 
+/* ---------- The world: woven gingham ----------
+   The opening stands on fabric: a seamless tile cut from the supplied
+   lavender-and-white gingham photo (four checks each way, mirrored so it
+   repeats without seams, checks made square again), then softened into a
+   muted lavender and cream with the weave kept. 440px a tile, so a check
+   is about 55px: recognisable, but quiet behind the words and product.
+
+   --K and --sun-at are kept from the illustrated opening only to place
+   the lantern and its cue where they always stood (drawing units of a
+   1440 × 820 frame, mapped onto the box). */
+.hero-world {
+  --K: max(calc(100cqw / 1440), calc(100cqh / 820));
+  --sun-at: 0.62;
+  container-type: size;
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 39.99rem) {
+  .hero-world {
+    --sun-at: 0.74;
+    --drop: 12cqh;
+  }
+}
+
+.hero-world__fabric,
+.hero-world__pre {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-world__fabric {
+  background: #f3eff7 url('/assets/textures/gingham-soft.jpg') 0 0 / 440px 440px repeat;
+}
+
+/* The veil: shown only while the opening plays (data-intro is set before
+   first paint by index.html), and lifted as it starts. */
+.hero-world__pre {
+  background: #fbf9f5;
+  opacity: 0;
+}
+
+:root[data-intro] .hero-world__pre {
+  opacity: 1;
+}
+
+/* ---------- The lantern: Account A's light ----------
+   A warm point with a soft glow, breathing slowly. It is an HTML element
+   over the drawing (not part of the SVG), so the breathing is opacity on
+   its own layer and never repaints the landscape. */
+.lantern {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: #fff6e0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgb(242 169 59 / 0.4);
+  pointer-events: none;
+}
+
+.lantern::after {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(242 169 59 / 0.55), rgb(242 169 59 / 0));
+  animation: lantern-breathe 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes lantern-breathe {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+/* Where the path leaves the drawing: (1150, 762) in drawing units. */
+.hero-world__lantern {
+  --left: clamp(calc(100cqw - 1440 * var(--K)), calc(var(--sun-at) * 100cqw - 1060 * var(--K)), 0px);
+  left: calc(var(--left) + 1150 * var(--K));
+  top: calc((100cqh - 820 * var(--K)) / 2 + var(--drop, 0px) + 762 * var(--K));
+}
+
+/* "Scroll to follow Account A", beside the lantern. Desktop opening
+   only (see "The opening composition" below). */
+.hero-world__cue-pull {
+  --left: clamp(calc(100cqw - 1440 * var(--K)), calc(var(--sun-at) * 100cqw - 1060 * var(--K)), 0px);
+  position: absolute;
+  left: calc(var(--left) + 1172 * var(--K));
+  top: calc((100cqh - 820 * var(--K)) / 2 + var(--drop, 0px) + 762 * var(--K) - 0.75em);
+  display: none;
+}
+
+
+.hero-world__cue {
+  display: grid;
+  color: var(--plum-900);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.hero-world__cue span {
+  color: var(--plum-600);
+}
+
+/* ---------- The words ----------
+   No text-shadow: a soft shadow on 120px type has to be re-blurred on
+   every frame the headline moves (measured: 2 fps with it, 34 fps
+   without, in software rendering). */
+
+/* On the fabric the words are deep plum: 7:1 or more on its darkest
+   lavender. */
+.section--c1 {
+  color: var(--plum-900);
+  background: #f3eff7;
+}
+
 .hero__lead {
-  max-width: 38ch;
-  color: var(--color-muted);
-  font-size: clamp(1rem, 0.75rem + 1cqi, 1.3125rem);   /* follows the panel; never below 16px */
+  max-width: 35ch;
+  color: #3b2c52;
+  font-size: clamp(1rem, 0.85rem + 0.6cqi, 1.0625rem);
   line-height: 1.5;
 }
 
-/* Slightly tighter vertical rhythm in the hero than in other containers:
-   kicker to headline, and headline to lead and button. */
 .section--c1 {
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .section--c1 .section__head {
-  row-gap: var(--space-2);
+  row-gap: var(--space-4);
 }
 
-.section--c1 .section__intro {
-  gap: var(--space-4);
-}
-
-/* Primary call to action: the same plum pill as the header button, a size up. */
-.hero__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 3rem;
-  padding-inline: var(--space-6) var(--space-5);
-  color: var(--color-on-brand);
-  font-weight: 500;
-  text-decoration: none;
-  background: var(--color-brand);
-  border-radius: var(--radius-pill);
-  transition:
-    background-color var(--dur-fast) ease,
-    transform var(--dur-press) var(--ease-out);
-}
-
-.hero__cta svg {
-  width: 1.125rem;
-  height: 1.125rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero__cta:hover {
-    background: var(--color-brand-hover);
-  }
-
-  .hero__cta:hover svg {
-    transform: translateX(3px);
-  }
-}
-
-.hero__cta:active {
-  background: var(--color-brand-press);
-  transform: scale(0.97);
-}
-
-/* ---------- Entrance ----------
-   Seen once per visit, so it may take its time: a short rise and fade,
-   staggered from the kicker down to the product. CSS (not GSAP) so it
-   starts with the first paint, before any JavaScript has run.
-   Under "reduce motion" the global rule in base.css makes it instant. */
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-.section--c1 .section__eyebrow,
-.section--c1 .section__title,
-.section--c1 .section__intro,
+/* The showcase anchors the documents' layer over the carousel's window. */
 .hero__showcase {
-  animation: hero-rise 700ms var(--ease-out) both;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
-.section--c1 .section__title { animation-delay: 60ms; }
-.section--c1 .section__intro { animation-delay: 140ms; }
-.hero__showcase { animation-delay: 240ms; }
+/* ---------- The opening composition (desktop, 1024px and up) ----------
+   Container 01 is the full screen under the header (layout.css), and
+   its parts take the storyboard's places: the headline large at the top
+   left, the lead under it, the product window on the right, the
+   carousel's caption bottom left and the lantern with its cue bottom
+   right.
+
+   The showcase and the carousel step out of the way (display: contents)
+   so the window, the documents' layer, the controls and the note can
+   each be placed in the section. The carousel keeps its role and name:
+   display: contents removes a box, not an element.
+
+   The product window is laid out at the 420px it was designed at and
+   scaled up as one picture, so the interface inside keeps its
+   proportions: --hero-s = min(40% of the width, 620px) ÷ 420px, as a
+   plain number (tan(atan2(a, b)) is CSS for a ÷ b with units). */
+@media (min-width: 64rem) {
+  .section--c1 {
+    --c1-left: max(72px, 6.7cqw);
+    --hero-s: clamp(1, tan(atan2(min(40cqw, 620px), 420px)), 1.6);
+    --stage-left: calc(100% - max(80px, 7cqw) - 420px * var(--hero-s));
+    display: block;
+    min-height: max(calc(100svh - var(--header-h)), 40rem);
+    padding: 0;
+  }
+
+  .section--c1 .section__head {
+    position: absolute;
+    top: 11.2%;
+    left: var(--c1-left);
+    row-gap: 26px;
+  }
+
+  /* The optical size stays at 60, the cut the approved headline was
+     drawn in (Bricolage would otherwise switch to its tighter 96 cut). */
+  .section--c1 .section__title {
+    font-size: max(3.75rem, min(120px, 7.8cqw));
+    font-variation-settings: 'opsz' 60;
+  }
+
+  .section--c1 .hero__lead {
+    font-size: 1.155rem;
+  }
+
+  .section--c1 .section__body,
+  .section--c1 .hero__showcase,
+  .section--c1 .carousel {
+    display: contents;
+  }
+
+  .section--c1 .carousel__stage,
+  .section--c1 .frags {
+    position: absolute;
+    top: 30%;
+    left: var(--stage-left);
+    right: auto;
+    width: 420px;
+    transform: scale(var(--hero-s));
+    transform-origin: 0 0;
+  }
+
+  /* The documents at the size they had around the 420px window. */
+  .section--c1 .frag {
+    font-size: 11px;
+  }
+
+  /* The controls at their own size, laid out as they are beside a
+     420px window: caption on top, arrows and tabs with Stop/Start below. */
+  .section--c1 .carousel__bar {
+    position: absolute;
+    bottom: 40px;
+    left: var(--c1-left);
+    width: 420px;
+    margin: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'caption caption'
+      'nav toggle';
+    row-gap: var(--space-1);
+  }
+
+  .section--c1 .carousel__nav {
+    justify-content: start;
+  }
+
+  .section--c1 .carousel__caption {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-3);
+    align-items: baseline;
+    max-width: none;
+  }
+
+  .section--c1 .carousel__summary {
+    grid-column: 1 / -1;
+  }
+
+  /* The sample-data notice, in the 40px under the controls. */
+  .section--c1 .carousel__note {
+    position: absolute;
+    bottom: 12px;
+    left: var(--c1-left);
+  }
+
+  .hero-world__cue-pull {
+    display: block;
+  }
+}
+
+/* ---------- The carousel on the fabric ----------
+   Only the caption of the current screen shows, under the window's
+   story: no visible previous / next / pause controls and no "01 / 04"
+   count. The carousel still runs exactly as before (autoplay, swipe or
+   drag, pause on hover). The controls stay in the page for keyboard
+   and screen-reader users, as a moving carousel must keep a way to
+   pause it (WCAG 2.2.2): hidden until one of them has keyboard focus,
+   when the row appears in place. */
+.section--c1 .carousel__count {
+  display: none;
+}
+
+.section--c1 .carousel__bar:not(:focus-within) .carousel__nav,
+.section--c1 .carousel__bar:not(:focus-within) .carousel__toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section--c1 .carousel__title {
+  color: var(--plum-900);
+}
+
+.section--c1 .carousel__summary {
+  color: #4a3d5e;
+}
+
+.section--c1 .carousel__note {
+  color: #5a4e6c;
+}
+
+.section--c1 .carousel__button {
+  color: var(--plum-700);
+  background: rgb(255 255 255 / 0.85);
+  border-color: var(--plum-700);
+}
+
+.section--c1 .carousel__track {
+  background: color-mix(in srgb, var(--plum-700) 30%, transparent);
+}
+
+.section--c1 .carousel__fill {
+  background: var(--plum-700);
+}
+
+.section--c1 .carousel :focus-visible {
+  outline-color: var(--plum-700);
+}
+
+/* ---------- The opening's starting state ----------
+   Applied before first paint while data-intro is set (index.html), so
+   nothing flashes in its final place first; useOpening.js animates each
+   from exactly these values. */
+:root[data-intro] .section--c1 .section__line-in {
+  transform: translateY(105%);
+}
+
+:root[data-intro] .hero__lead,
+:root[data-intro] .section--c1 .carousel__bar,
+:root[data-intro] .section--c1 .carousel__note,
+:root[data-intro] .hero-world__cue {
+  opacity: 0;
+}
+
+:root[data-intro] .section--c1 .carousel__viewport {
+  opacity: 0.42;
+  transform: scale(0.965);
+}
+
+/* The window waits empty: each number (and the referral line) appears
+   only when its document lands in it. */
+:root[data-intro] .section--c1 .carousel__slide:first-child .m-tile .m-value,
+:root[data-intro] .section--c1 .carousel__slide:first-child .m-panel:first-child .m-row:last-child {
+  opacity: 0;
+}
+
+:root[data-intro] .hero-world__lantern {
+  opacity: 0.25;
+}
+
+/* ---------- Reduced motion: the lantern holds still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lantern::after {
+    animation: none;
+    opacity: 0.8;
+  }
+}

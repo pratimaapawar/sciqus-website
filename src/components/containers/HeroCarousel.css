@@ -3,19 +3,17 @@
    ========================================================================== */
 
 .carousel {
-  display: grid;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
 }
 
-/* Quiet plum surface the app window sits on. overflow: hidden keeps the
-   40px slide shift inside the stage. Padding follows the panel's width
-   (cqi), so a 2:1:1 panel doesn't lose a third of its width to padding. */
+/* The stage is the product window itself, standing on Container 01's
+   dawn land (the section's world): no frame or scenery of its own. */
 .carousel__stage {
-  padding: clamp(0.75rem, 3cqi, 2rem);
-  overflow: hidden;
-  background: var(--color-surface);
-  border-radius: calc(var(--radius) + 4px);
+  position: relative;
 }
 
 /* All slides share one grid cell, stacked; GSAP fades between them.
@@ -59,6 +57,7 @@
    Narrow panel: caption + Stop/Start on one row, arrows and tabs below.
    Wide panel (>= 40rem): caption left, controls right, on one row. */
 .carousel__bar {
+  margin-top: auto;            /* the controls sit on the dark ground at the bottom */
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
@@ -128,22 +127,26 @@
 }
 
 .carousel__count {
-  color: var(--color-accent);
+  color: #d9cff0;
+  font-size: var(--step--2);
   font-variant-numeric: tabular-nums;
 }
 
 .carousel__title {
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: var(--font-display);
+  font-size: 1.0625em;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .carousel__summary {
-  color: var(--color-muted);
+  color: #d9cff0;               /* 9.3:1 on the dawn ground */
   font-size: var(--step--1);
   line-height: 1.5;
 }
 
-/* ---------- Medium panel (26–40rem: Container 1 in the 2:1:1 desktop row): the
+/* ---------- Medium panel (26–40rem: Container 1 in the 5:3:4 desktop row): the
    caption gets the full width, with its count beside the title, and the
    controls form one toolbar row below: arrows and tabs left, Stop/Start
    right. Every target stays 44px. Placed after the base caption and nav
@@ -184,9 +187,9 @@
   width: var(--tap);
   height: var(--tap);
   padding: 0;
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 0;
+  color: var(--white);
+  background: transparent;
+  border: 1.5px solid rgb(255 255 255 / 0.55);
   border-radius: var(--radius-pill);
   transition:
     background-color var(--dur-fast) ease,
@@ -195,7 +198,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .carousel__button:hover {
-    background: var(--plum-100);
+    background: rgb(255 255 255 / 0.12);
+    border-color: var(--white);
   }
 }
 
@@ -241,14 +245,14 @@
   width: 1.75rem;
   height: 4px;
   overflow: hidden;
-  background: var(--plum-200);
+  background: rgb(255 255 255 / 0.32);
   border-radius: 2px;
   transition: background-color var(--dur-fast) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .carousel__tab:hover .carousel__track {
-    background: color-mix(in srgb, var(--plum-200), var(--plum-500) 30%);
+    background: rgb(255 255 255 / 0.5);
   }
 }
 
@@ -257,7 +261,7 @@
 .carousel__fill {
   position: absolute;
   inset: 0;
-  background: var(--color-brand);
+  background: var(--white);
   transform: scaleX(0);
   transform-origin: left center;
 }
@@ -269,6 +273,11 @@
 /* ---------- Illustrative-data notice ---------- */
 .carousel__note {
   max-width: none;
-  color: var(--color-muted);
+  color: rgb(255 255 255 / 0.72);
   font-size: var(--step--2);
+}
+
+/* Keyboard focus on the dark ground. */
+.carousel :focus-visible {
+  outline-color: var(--white);
 }

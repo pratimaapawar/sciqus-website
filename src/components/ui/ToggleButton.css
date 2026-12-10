@@ -27,7 +27,7 @@
 }
 
 /* The switch track + knob, drawn entirely in CSS.
-   Off: stone track (3.4:1 against white, so the control's shape is
+   Off: stone track (3.7:1 against Lilac, so the control's shape is
    visible to low-vision users). On: brand plum. */
 .toggle__switch {
   position: relative;
@@ -48,7 +48,7 @@
   height: calc(1.25rem - 4px);
   background: var(--white);
   border-radius: 50%;
-  box-shadow: 0 1px 2px rgb(36 18 58 / 0.25);
+  box-shadow: var(--shadow-knob);
   transition: transform var(--dur-base) var(--ease-out);
 }
 

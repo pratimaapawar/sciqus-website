@@ -1,0 +1,158 @@
+/* ==========================================================================
+   HERO FRAGMENTS: the scattered pieces of Account A.
+   Small paper objects, each shaped like what it is (a ticket, a note, an
+   invoice, a calendar entry, a contract page), with real offset shadows:
+   they are the only objects on the page that lift off it.
+   Sized from the hero panel (cqi), so they shrink with it.
+   ========================================================================== */
+
+.frags {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  display: none;               /* only while the opening plays */
+  pointer-events: none;
+}
+
+:root[data-intro] .frags {
+  display: block;
+}
+
+.frag {
+  --tilt: 0deg;
+  position: absolute;
+  display: grid;
+  gap: 0.3em;
+  width: 13em;
+  padding: 0.85em 1em;
+  font-size: clamp(9px, 2.3cqi, 12px);
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow-object);
+  opacity: 0;                    /* GSAP brings them in */
+  transform: rotate(var(--tilt));
+  will-change: transform, opacity;
+}
+
+.frag__kind {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  color: var(--plum-600);
+  font-weight: 500;
+}
+
+.frag__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.frag__meta,
+.frag__line {
+  color: var(--slate);
+}
+
+.frag__tag {
+  padding: 0.1em 0.55em;
+  color: #8a1c2b;
+  font-weight: 500;
+  background: #fbe4e6;
+  border-radius: 999px;
+}
+
+/* ---- Each piece, placed around the window ---- */
+
+.frag--ticket {
+  --tilt: -6deg;
+  top: 9%;
+  left: -3%;
+}
+
+/* A referral: the one opportunity among the pieces, marked in amber. */
+.frag--referral {
+  --tilt: -2deg;
+  top: 1%;
+  left: 37%;
+  width: 12em;
+  background: #fff8ec;
+}
+
+.frag--referral .frag__kind::before {
+  content: '';
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: auto;
+  order: 1;
+  background: var(--amber);
+  border-radius: 50%;
+}
+
+.frag--invoice {
+  --tilt: 5deg;
+  top: 13%;
+  right: -3%;
+  width: 11em;
+}
+
+.frag--invoice .frag__title {
+  font-size: 1.55em;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.frag--meeting {
+  --tilt: 4deg;
+  bottom: 9%;
+  left: 2%;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8em;
+}
+
+.frag__date {
+  display: grid;
+  place-items: center;
+  width: 3.2em;
+  padding-block: 0.35em;
+  color: var(--white);
+  line-height: 1.1;
+  background: var(--plum-700);
+  border-radius: 6px;
+}
+
+.frag__date b {
+  font-size: 1.45em;
+}
+
+.frag__text {
+  display: grid;
+  gap: 0.15em;
+}
+
+/* A contract: a taller page. */
+.frag--document {
+  --tilt: -4deg;
+  right: 4%;
+  bottom: 3%;
+  width: 11.5em;
+  padding-bottom: 1.6em;
+}
+
+.frag--document .frag__title {
+  padding-bottom: 0.45em;
+  margin-bottom: 0.2em;
+  border-bottom: 1px solid var(--plum-100);
+}
+
+.frag--document .frag__meta {
+  margin-top: 0.6em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frags {
+    display: none;
+  }
+}

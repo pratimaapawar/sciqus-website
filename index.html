@@ -17,16 +17,32 @@
         var s = JSON.parse(localStorage.getItem('ams-settings')) || {}
         if (s.largeText) document.documentElement.dataset.textSize = 'large'
         if (s.reviewer) document.documentElement.dataset.reviewer = 'on'
+        // The opening plays unless the visitor prefers reduced motion,
+        // is in Reviewer view, or arrived on a link to a container.
+        // (Mirrors story/useOpening.js, which clears it when done.)
+        var quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (!quiet && !s.reviewer && !/^#c[2-6]$/.test(location.hash)) {
+          document.documentElement.setAttribute('data-intro', '')
+          // The opening is the page's beginning: every load starts at the
+          // top, rather than at a remembered scroll position (which would
+          // skip it).
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+          window.scrollTo(0, 0)
+          // Safety net: never leave the page in its starting state.
+          setTimeout(function () { document.documentElement.removeAttribute('data-intro') }, 8000)
+        }
       } catch (e) {}
     </script>
 
-    <!-- Font: Poppins (400, 500, 600), loaded from Google Fonts. tokens.css defines
-         a size-matched Arial fallback so text doesn't shift when it arrives. -->
+    <!-- Fonts, from Google Fonts: Bricolage Grotesque for headlines
+         (variable: weight and width), Hanken Grotesk in 400, 500 and 700
+         for everything else. tokens.css defines a metric-matched Arial
+         fallback for Hanken so text doesn't shift when it arrives. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;700&display=swap"
     />
 
     <title>Sciqus AMS · Accounts, Connected (concept)</title>

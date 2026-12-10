@@ -1,13 +1,13 @@
 /* ==========================================================================
    LAYOUT: the page skeleton.
 
-   Follows the assignment wireframe. Breakpoints (mobile-first):
-     < 1024px      header + hamburger (sidebar is a drawer); the six
-                   containers stack in order, 01 → 06
-     1024–1279px   permanent sidebar; two-column grid (64rem)
-     >= 1280px     permanent sidebar; the wireframe's 3-across grid (80rem):
-                   top row 01 | 02 | 03 at 2:1:1, bottom row 04 | 05 | 06
-                   at 1:1:1
+   The assignment's header, sidebar and six containers, told as one story:
+   the six containers are six chapters, read one after another, each about
+   a screen tall. Breakpoints (mobile-first):
+     < 1024px    header + hamburger (the sidebar is a drawer); chapters
+                 stacked, 01 edge to edge
+     >= 1024px   permanent sticky sidebar beside the chapters; 01 is the
+                 full-screen opening, reaching over the sidebar's column
 
    rem in media queries uses the browser's default size, so the "Larger
    type" setting never moves these breakpoints.
@@ -37,7 +37,21 @@
 
 @media (min-width: 64rem) {
   .content {
-    padding: var(--space-6) var(--space-6) var(--space-6) var(--space-2);
+    padding: var(--space-4) var(--space-4) var(--space-6) var(--space-3);
+  }
+}
+
+/* Phones and tablets: Container 01 is the opening, so it fills the first
+   screen edge to edge under the header (no gingham margin around it). */
+@media (max-width: 63.99rem) {
+  .content {
+    padding-top: 0;
+  }
+
+  .section--c1 {
+    min-height: calc(100svh - var(--header-h));
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
   }
 }
 
@@ -46,69 +60,67 @@
   container-name: page;
 }
 
-/* ---------- The six containers ----------
-   Phone and tablet: one column, in order 01 → 06. Each container is its
-   own panel (ContainerSection.css). Rows stretch, so the panels in a row
-   always share one height, as in the wireframe. */
+/* ---------- The six chapters ----------
+   One column, in story order 01 → 06, at every size: the page is read
+   as a sequence of full-screen windows onto one world, not as a grid.
+   Each window is its own panel (ContainerSection.css); the gingham shows
+   in the gaps between them, where the story thread runs. */
 .sections {
   --grid-gap-x: var(--grid-gap);
   --cols: 1;            /* column count, read by Reviewer view's overlay */
-  position: relative;   /* anchors that overlay */
+  position: relative;   /* anchors the thread and that overlay */
   display: grid;
   gap: var(--grid-gap);
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    'c1'
-    'c2'
-    'c3'
-    'c4'
-    'c5'
-    'c6';
 }
 
-/* 1024–1279px: two columns beside the sidebar. 01 and 06 span the full
-   width (01 needs the room for its carousel); 02|03 and 04|05 pair up. */
+/* The chapters sit above the story thread (StoryThread), which runs
+   behind them and shows only in the gaps between them. */
+.sections > .section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Chapters 02–06: each about one screen tall, so one chapter is read at
+   a time. Content decides when it needs more (Larger type, short
+   screens): min-height, never a fixed height. */
+.sections > .section:not(.section--c1) {
+  min-height: calc(100svh - var(--header-h) - var(--grid-gap) * 2);
+  gap: var(--space-6);
+  padding: clamp(1.5rem, 0.9rem + 2.4vw, 4rem);
+}
+
+/* Desktop: Container 01 is the opening, the full screen under the header.
+   It reaches over the sidebar's column to both edges, and sits above
+   the sidebar, which it uncovers as it scrolls away (the sidebar is
+   sticky underneath). Keyboard focus in the sidebar lifts it on top. */
 @media (min-width: 64rem) {
-  .sections {
-    --cols: 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      'c1 c1'
-      'c2 c3'
-      'c4 c5'
-      'c6 c6';
+  .content {
+    max-width: none;
+  }
+
+  .section--c1 {
+    z-index: 3;
+    margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0
+      calc((var(--sidebar-w) + var(--space-3)) * -1);
+    border-radius: 0;
+  }
+
+  .sidebar:focus-within {
+    z-index: 5;
   }
 }
-
-/* 1280px and up: the wireframe. 12 columns make both rows exact:
-   top 6 + 3 + 3 (2:1:1), bottom 4 + 4 + 4 (1:1:1). */
-@media (min-width: 80rem) {
-  .sections {
-    --cols: 12;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-areas:
-      'c1 c1 c1 c1 c1 c1 c2 c2 c2 c3 c3 c3'
-      'c4 c4 c4 c4 c5 c5 c5 c5 c6 c6 c6 c6';
-  }
-}
-
-/* Each container claims its named area. */
-#c1 { grid-area: c1; }
-#c2 { grid-area: c2; }
-#c3 { grid-area: c3; }
-#c4 { grid-area: c4; }
-#c5 { grid-area: c5; }
-#c6 { grid-area: c6; }
 
 /* ---------- Footer: concept disclaimer ---------- */
 .site-footer {
   display: grid;
   gap: var(--space-3);
-  margin-top: var(--space-8);
-  padding-top: var(--space-6);
-  border-top: var(--hairline);
+  margin-top: var(--grid-gap);
+  padding: var(--space-5) clamp(1.25rem, 0.8rem + 1.2vw, 2.25rem);
   font-size: var(--step--1);
-  color: var(--color-muted);
+  color: var(--frame-text);
+  background: var(--frame);       /* text never sits on the gingham */
+  border-radius: var(--radius-panel);
 }
 
 .site-footer__disclaimer {
@@ -128,6 +140,10 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);   /* comfortable touch target */
-  color: var(--color-accent);
+  color: var(--white);
   font-weight: 500;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--white);
 }

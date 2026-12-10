@@ -16,7 +16,8 @@
   padding: var(--space-6) var(--gutter);
   overflow-y: auto;
   overscroll-behavior: contain;   /* scrolling the drawer never scrolls the page */
-  background: var(--white);
+  color: var(--frame-text);
+  background: var(--frame);       /* the frame's deep plum, never the gingham */
   box-shadow: var(--shadow-drawer);
 
   /* Closed: parked off-screen to the left. Exit is quicker than entry.
@@ -56,13 +57,17 @@
 
 /* ---------- Desktop: permanent sticky column, no chrome at all ---------- */
 @media (min-width: 64rem) {
+  /* A plum panel on the gingham, the same height as the screen below the
+     header, held in place while the page scrolls. */
   .sidebar {
     position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
     z-index: auto;
     width: auto;
-    height: calc(100dvh - var(--header-h));
-    padding: var(--space-7) var(--space-5) var(--space-6) var(--gutter);
-    background: transparent;   /* sits on the page canvas beside the panels */
+    height: calc(100dvh - var(--header-h) - var(--space-4) * 2);
+    margin: var(--space-4) 0 var(--space-4) var(--space-4);
+    padding: var(--space-6) var(--space-5) var(--space-5) var(--space-5);
+    border-radius: var(--radius-panel);
     box-shadow: none;
     transform: none;
     visibility: visible;
@@ -75,15 +80,19 @@
 }
 
 /* ---------- Table of contents ---------- */
+.sidebar :focus-visible {
+  outline-color: var(--white);
+}
+
 .sidebar__kicker {
   margin-bottom: var(--space-4);
-  color: var(--color-muted);
+  color: var(--frame-muted);
 }
 
 .toc {
   --item-h: var(--tap);
   position: relative;
-  border-left: var(--hairline);
+  border-left: 1px solid var(--frame-rule);
 }
 
 /* The sliding plum indicator: one element, moved by --active (0–5).
@@ -95,7 +104,7 @@
   left: -1px;
   width: 2px;
   height: var(--item-h);
-  background: var(--color-brand);
+  background: var(--amber);      /* the lantern's light marks where you are */
   transform: translateY(calc(var(--active, 0) * var(--item-h)));
   transition: transform var(--dur-base) var(--ease-in-out);
 }
@@ -106,7 +115,7 @@
   gap: var(--space-3);
   height: var(--item-h);
   padding-inline: var(--space-4) var(--space-2);
-  color: var(--color-muted);
+  color: var(--frame-text);
   font-size: var(--step--1);
   text-decoration: none;
   transition: color var(--dur-fast) ease;
@@ -114,21 +123,25 @@
 
 @media (hover: hover) and (pointer: fine) {
   .toc__link:hover {
-    color: var(--color-text);
+    color: var(--white);
   }
 }
 
 .toc__link[aria-current] {
-  color: var(--color-brand);
+  color: var(--white);
   font-weight: 500;
+}
+
+.toc__link[aria-current] .toc__num {
+  opacity: 1;
 }
 
 .toc__num {
   flex-shrink: 0;
-  width: 1.5em;
+  width: 2em;
   font-size: var(--step--2);
   font-variant-numeric: tabular-nums;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .toc__title {
@@ -143,17 +156,42 @@
   gap: var(--space-1);
   margin-top: auto;
   padding-top: var(--space-5);
-  border-top: var(--hairline);
+  border-top: 1px solid var(--frame-rule);
 }
 
 .settings__title {
   margin-bottom: var(--space-1);
-  color: var(--color-muted);
+  color: var(--frame-muted);
 }
 
 .settings__note {
   margin-top: var(--space-3);
   font-size: var(--step--2);
   line-height: 1.5;
-  color: var(--color-muted);
+  color: var(--frame-muted);
+}
+
+/* Switches on the plum panel: an outlined track when off (its edge is
+   9:1 against Frame), iris when on. */
+.sidebar .toggle__hint {
+  color: var(--frame-muted);
+}
+
+.sidebar .toggle__switch {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--frame-text);
+}
+
+.sidebar .toggle__switch::after {
+  background: var(--frame-text);
+  box-shadow: none;
+}
+
+.sidebar .toggle[aria-pressed='true'] .toggle__switch {
+  background: var(--iris);
+  box-shadow: none;
+}
+
+.sidebar .toggle[aria-pressed='true'] .toggle__switch::after {
+  background: var(--white);
 }

@@ -22,15 +22,27 @@ html {
   scroll-padding-top: calc(var(--header-h) + var(--space-6));
   /* Remove the grey flash browsers draw on tapped links (mobile). */
   -webkit-tap-highlight-color: transparent;
+  /* Browser chrome drawn in the palette, not in browser defaults. */
+  scrollbar-color: var(--plum-200) transparent;
+  accent-color: var(--color-brand);
+  caret-color: var(--color-brand);
 }
 
 body {
   min-height: 100dvh;
+  /* Micro gingham: two sets of translucent lavender stripes, one across
+     and one down. Where they cross, the two layers add up to the deeper
+     lavender squares of woven gingham. */
   background-color: var(--color-bg);
+  background-image:
+    linear-gradient(90deg, var(--gingham-stripe) 50%, transparent 50%),
+    linear-gradient(var(--gingham-stripe) 50%, transparent 50%);
+  background-size: calc(var(--gingham-check) * 2) calc(var(--gingham-check) * 2);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--step-0);
   line-height: 1.65;
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -41,13 +53,20 @@ html.is-scroll-locked body {
   overflow: hidden;
 }
 
+/* Headings: Hanken Grotesk at 700, set tight. Large type gets tighter
+   tracking than small, so each heading tracks with its own size. */
 h1,
 h2,
 h3 {
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  line-height: 1.04;
+  letter-spacing: var(--display-tracking);
   text-wrap: balance;
+}
+
+h3 {
+  letter-spacing: -0.015em;
 }
 
 p {
@@ -129,13 +148,21 @@ ul {
   border: 0;
 }
 
-/* Small uppercase label used for section numbers, kickers and meta text. */
+/* Small interface label (sidebar groups, counters): sentence case in the
+   text face's medium weight. Not capitals, not widely tracked. */
 .eyebrow {
-  font-size: var(--step--2);
-  font-weight: 600;
+  font-family: var(--font-sans);   /* also when the label is a heading element */
+  font-size: var(--step--1);
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+/* Numbers that are data (container numbers, counters) use tabular
+   figures, so digits line up and don't jiggle when they change. */
+.toc__num,
+.carousel__count {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- Reduced motion: respect the operating-system setting everywhere ---- */

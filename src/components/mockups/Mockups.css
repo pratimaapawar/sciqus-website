@@ -14,8 +14,8 @@
    ========================================================================== */
 
 .mock {
-  --m-line: #efe9f3;      /* hairlines inside the app */
-  --m-bg: #faf8fc;        /* app canvas */
+  --m-line: #ece9f3;      /* hairlines inside the app (Mist on white) */
+  --m-bg: #f8f7fb;        /* app canvas (a whisper of Lilac) */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 3.25em minmax(0, 1fr);
@@ -28,9 +28,9 @@
   background: var(--white);
   border-radius: 10px;
   box-shadow:
-    0 0 0 1px rgb(36 18 58 / 0.06),
-    0 1px 2px rgb(36 18 58 / 0.06),
-    0 18px 40px -16px rgb(36 18 58 / 0.22);
+    0 0 0 1px rgb(27 18 48 / 0.08),
+    0 2px 4px rgb(27 18 48 / 0.08),
+    0 24px 48px -18px rgb(27 18 48 / 0.42);
 }
 
 @container stage (min-width: 36rem) {
@@ -43,7 +43,7 @@
   }
 }
 
-/* Compact mockup in the 2:1:1 desktop row (stage about 22–36rem): the
+/* Compact mockup in the 5:3:4 desktop row (stage about 22–36rem): the
    window is wider than on a phone, so it needs less height to show the
    same content: half a pixel smaller type (still inside the 10–15px range
    the wide layout uses) and slightly tighter spacing. Phones keep 34em. */
@@ -592,7 +592,7 @@
   font-size: 0.8em;
   line-height: 1.15;   /* two lines fit a one-hour row exactly */
   white-space: nowrap;
-  border-left: 3px solid;
+  border: 1px solid;   /* a full outline in the event's tone, not a side bar */
   border-radius: 4px;
 }
 
@@ -602,6 +602,6 @@
   text-overflow: ellipsis;
 }
 
-.m-event--plum { color: var(--plum-800); background: var(--plum-100); border-color: var(--plum-500); }
-.m-event--green { color: #1d5c37; background: #e4f3ea; border-color: #2f8a55; }
-.m-event--amber { color: #74490a; background: #fbefd9; border-color: #c98a1b; }
+.m-event--plum { color: var(--plum-800); background: var(--plum-100); border-color: color-mix(in srgb, var(--plum-500) 35%, transparent); }
+.m-event--green { color: #1d5c37; background: #e4f3ea; border-color: color-mix(in srgb, #2f8a55 35%, transparent); }
+.m-event--amber { color: #74490a; background: #fbefd9; border-color: color-mix(in srgb, #c98a1b 40%, transparent); }

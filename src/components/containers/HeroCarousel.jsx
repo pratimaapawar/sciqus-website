@@ -50,6 +50,11 @@ export default function HeroCarousel({ slides, label, note }) {
   const [dragging, setDragging] = useState(false)
   const [onScreen, setOnScreen] = useState(true)
   const [pageVisible, setPageVisible] = useState(true)
+  // Autoplay waits for the opening to settle (story/useOpening.js marks
+  // it with data-intro on <html> and announces the end with an event).
+  const [introDone, setIntroDone] = useState(
+    () => !document.documentElement.hasAttribute('data-intro'),
+  )
 
   // If the OS setting switches to "reduce motion" while the page is open,
   // stop autoplay (React's "adjust state when a value changes" pattern).
@@ -62,7 +67,14 @@ export default function HeroCarousel({ slides, label, note }) {
 
   const autoplay = !stopped
   const running =
-    autoplay && !hovered && !focused && !dragging && onScreen && pageVisible
+    autoplay && introDone && !hovered && !focused && !dragging && onScreen && pageVisible
+
+  useEffect(() => {
+    if (introDone) return
+    const done = () => setIntroDone(true)
+    window.addEventListener('ams:intro-done', done)
+    return () => window.removeEventListener('ams:intro-done', done)
+  }, [introDone])
 
   // First slide visible, the rest hidden and stacked underneath.
   const { contextSafe } = useGSAP(
@@ -136,7 +148,11 @@ export default function HeroCarousel({ slides, label, note }) {
           duration: AUTOPLAY_SECONDS,
           ease: 'none',
           paused: true,
-          onComplete: () => goTo(indexRef.current + 1, 1),
+          // Next slide just AFTER this callback, not inside it: GSAP files
+          // tweens made inside a tween's callback under that tween's
+          // context, which this hook reverts as soon as the index changes,
+          // so the cross-fade was being undone 7 ms after it started.
+          onComplete: () => queueMicrotask(() => goTo(indexRef.current + 1, 1)),
         },
       )
       return () => {
@@ -156,7 +172,9 @@ export default function HeroCarousel({ slides, label, note }) {
     const observer = new IntersectionObserver(([entry]) =>
       setOnScreen(entry.isIntersecting),
     )
-    observer.observe(rootRef.current)
+    // The stage, not the root: in the desktop opening the root has no
+    // box of its own (display: contents, Hero.css), so it never "intersects".
+    observer.observe(rootRef.current.querySelector('.carousel__stage'))
     const onVisibility = () => setPageVisible(!document.hidden)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {

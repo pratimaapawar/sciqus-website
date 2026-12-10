@@ -1,0 +1,56 @@
+/* ==========================================================================
+   STORY THREAD: the line that connects the six containers, drawn behind
+   them (z-index 0; the containers sit at 1, see layout.css). Quiet by
+   design: a faint route, the travelled part in plum, one bead.
+   ========================================================================== */
+
+.thread {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.thread__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+
+.thread__ghost,
+.thread__drawn {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The whole route, barely there: the way ahead. */
+.thread__ghost {
+  stroke: color-mix(in srgb, var(--plum-700) 16%, transparent);
+  stroke-dasharray: 2 5;
+}
+
+/* The way travelled so far. */
+.thread__drawn {
+  stroke: color-mix(in srgb, var(--plum-500) 70%, transparent);
+}
+
+/* The bead is the lantern: Account A's light, travelling with the
+   reader from window to window. */
+.thread__bead {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  background: #fff6e0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px rgb(242 169 59 / 0.45),
+    0 0 14px 4px rgb(242 169 59 / 0.55);
+  will-change: transform;
+}

@@ -1,16 +1,17 @@
-/* Temporary placeholder: a quiet plum-tinted panel, clearly labelled, so it
-   reads as "content coming in a later stage", not as broken content. */
+/* Temporary placeholder: a paper note standing on the window's land,
+   clearly labelled, so it reads as "content coming in a later phase",
+   not as broken content. Paper (not glass) so its text keeps full
+   contrast on any hour of the world behind it. */
 .placeholder {
   display: grid;
-  flex: 1;
-  place-content: center;
-  justify-items: center;
-  gap: var(--space-3);
-  min-height: 12rem;
-  padding: var(--space-6) var(--space-5);
-  text-align: center;
-  background: var(--color-surface);
-  border-radius: var(--radius);
+  justify-items: start;
+  gap: var(--space-2);
+  margin-top: auto;            /* rests low in the window, on the land */
+  padding: var(--space-4) var(--space-5);
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.94);
+  border-radius: 10px;
+  box-shadow: var(--shadow-object);
 }
 
 .placeholder__flag {
@@ -30,9 +31,4 @@
 
 .placeholder__key {
   font-weight: 600;
-}
-
-/* The hero container gets a taller placeholder, matching its final role. */
-.section--c1 .placeholder {
-  min-height: clamp(16rem, 38vw, 26rem);
 }

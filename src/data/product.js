@@ -76,10 +76,10 @@ export const features = [
   },
 ]
 
-// Container 01: the hero. The lead restates the supplied company
-// description; it adds no capabilities or claims.
+// Container 01: the hero. The lead names the supplied product category,
+// then restates the supplied company description; it adds no claims.
 export const hero = {
-  lead: 'Manage, retain and grow your existing customers, with your team aligned on every account and a clear direction for each action towards customer growth.',
+  lead: 'Sciqus AMS is an AI-powered Account Management Solution. It helps you manage, retain and grow your existing customers, with your team aligned on every account.',
   cta: { label: 'Book a demo', href: '#c5' },
   carouselLabel: 'Sciqus AMS interface mockups',
   mockupNote:
@@ -115,6 +115,19 @@ export const heroSlides = [
     summary: 'Access to invoices, payments, contracts and documents.',
     alt: 'Illustrative mockup of an invoices and documents screen with sample data: a list of invoices with amounts and payment status, and a list of contract documents.',
   },
+]
+
+// Container 01 opening: the scattered pieces of one account (Account A)
+// that gather into the product. Every value is copied from the SAMPLE DATA
+// already shown in the mockups (Mockups.jsx), so the story and the
+// product agree. Decorative: hidden from screen readers, whose users get
+// the carousel and its descriptions instead.
+export const heroFragments = [
+  { id: 'ticket', kind: 'Ticket #1047', title: 'Invoice PDF not downloading', meta: 'Account A', tag: 'High' },
+  { id: 'referral', kind: 'Referral', title: 'Introduction to a partner company', meta: 'Account A' },
+  { id: 'invoice', kind: 'Invoice INV-0321', title: '₹1,20,000', meta: 'Due 12 Dec 2026' },
+  { id: 'meeting', kind: 'Tue', day: '15', title: 'Quarterly review', meta: '10:00, Account A' },
+  { id: 'document', kind: 'Contract', title: 'Renewal contract 2027', lines: ['Account A', 'Renewal: Mar 2027'], meta: 'PDF, updated 28 Nov 2026' },
 ]
 
 // Shown in the footer and the README.

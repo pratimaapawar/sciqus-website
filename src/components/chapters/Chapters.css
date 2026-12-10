@@ -1,0 +1,944 @@
+/* ==========================================================================
+   CHAPTERS 02–06: the story after the opening.
+   Each chapter is a full-screen window onto the same world at a later
+   hour (morning → night). Text stands in the sky; anything that sits on
+   the land is on paper (white cards) or on a dark chip, so contrast never
+   depends on where the horizon falls. Layouts follow the WINDOW's width
+   (the `section` container), not the screen's.
+   ========================================================================== */
+
+/* ---------- Shared: round buttons, reused documents ---------- */
+.round-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  color: var(--plum-700);
+  background: transparent;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .round-button:hover {
+    background: var(--plum-100);
+  }
+}
+
+.round-button:active {
+  transform: scale(0.94);
+}
+
+.round-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The documents from the opening, reused as objects in a chapter: in
+   normal flow, always visible (the opening's layer hides them). */
+.connected__spot .frag,
+.caps__sample .frag {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   02 · CONNECTED (text block + the documents joined to Account A)
+   ========================================================================== */
+.connected {
+  display: grid;
+  flex: 1;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@container section (min-width: 56rem) {
+  .connected {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  }
+}
+
+.connected__text {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.connected__message {
+  color: var(--plum-700);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1rem + 2.4cqi, 2.75rem);
+  font-weight: 750;
+  font-stretch: 90%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.connected__message > span {
+  display: inline-block;
+}
+
+.connected__desc {
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, 0.95rem + 0.4cqi, 1.25rem);
+  line-height: 1.6;
+}
+
+/* Margin notes: the product's facts, set small, each on its own rule. */
+.notes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.notes > div {
+  display: grid;
+  gap: 0.1em;
+  padding-left: var(--space-3);
+  border-left: 1.5px solid color-mix(in srgb, var(--plum-700) 45%, transparent);
+}
+
+.notes dt {
+  color: var(--plum-600);
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.notes dd {
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+/* The map: one shape (11:10) for the box and its drawing, so cards
+   placed in percent sit on the ends of their lines. */
+.connected__map {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc(62svh * 1.1), 40rem);
+  aspect-ratio: 11 / 10;
+}
+
+.connected__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.connected__line {
+  fill: none;
+  stroke: var(--plum-700);
+  stroke-opacity: 0.55;
+  stroke-width: 0.35;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.connected__spot {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.connected__hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 750;
+  background: var(--plum-700);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px rgb(242 169 59 / 0.35),
+    0 0 40px 6px rgb(242 169 59 / 0.35);
+}
+
+.connected__lantern {
+  top: 22%;
+  left: 50%;
+}
+
+.connected__hub > span:last-child {
+  margin-top: 0.9rem;
+}
+
+/* ==========================================================================
+   03 · CAPABILITIES (arrow-controlled slider)
+   ========================================================================== */
+.caps-wrap {
+  display: grid;
+  flex: 1;
+  align-content: center;
+}
+
+.caps {
+  display: grid;
+  gap: var(--space-6);
+  width: min(100%, 64rem);
+  padding: clamp(1.25rem, 0.8rem + 2cqi, 2.75rem);
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.94);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(27 18 48 / 0.08), 0 18px 40px -18px rgb(27 18 48 / 0.35);
+}
+
+.caps :focus-visible {
+  outline-color: var(--plum-600);
+}
+
+.caps__slides {
+  display: grid;
+}
+
+/* All three share one cell; GSAP fades and slides between them. */
+.caps__slide {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+/* Before JavaScript runs, only the first one shows. */
+.caps__slide:not(:first-child) {
+  opacity: 0;
+}
+
+@container section (min-width: 48rem) {
+  .caps__slide {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.caps__text {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.caps__count {
+  color: var(--plum-600);
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.caps__word-mask {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.caps__word {
+  display: block;
+  color: var(--plum-700);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.2rem + 5cqi, 4.75rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.caps__title {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.caps__summary {
+  max-width: 36ch;
+  color: var(--slate);
+  line-height: 1.55;
+}
+
+.caps__sample {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--plum-50);
+  border-radius: 10px;
+}
+
+.caps__sample .frag {
+  width: 15em;
+  font-size: 14px;
+}
+
+.caps__sample-note {
+  color: var(--slate);
+  font-size: var(--step--2);
+}
+
+/* The opportunities card (the "discovered" sample), from the mockup. */
+.opps {
+  display: grid;
+  gap: 0.55em;
+  width: min(100%, 20em);
+  padding: 1em 1.1em;
+  font-size: 14px;
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow-object);
+}
+
+.opps__head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.opps__head span {
+  color: var(--slate);
+  font-weight: 400;
+}
+
+.opps__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-top: 0.55em;
+  border-top: 1px solid var(--plum-100);
+}
+
+.opps__pill {
+  padding: 0.1em 0.6em;
+  font-size: 0.85em;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.opps__pill--up {
+  color: var(--plum-700);
+  background: var(--plum-100);
+}
+
+.opps__pill--cross {
+  color: #1d6b3f;
+  background: #e2f3e8;
+}
+
+/* Controls: previous, the lantern's path, next. */
+.caps__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.caps__path {
+  --at: 0;
+  position: relative;
+  flex: 1;
+}
+
+.caps__stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* The path itself, from the first stop to the last. */
+.caps__stops::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: calc(100% / 6);
+  left: calc(100% / 6);
+  border-top: 2px dotted color-mix(in srgb, var(--plum-700) 35%, transparent);
+}
+
+.caps__stop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--slate);
+  font-size: var(--step--2);
+  font-weight: 600;
+}
+
+.caps__stop::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--white);
+  border: 2px solid color-mix(in srgb, var(--plum-700) 40%, transparent);
+  border-radius: 50%;
+}
+
+.caps__stop[data-on='true'] {
+  color: var(--plum-700);
+}
+
+.caps__stop[data-on='true']::before {
+  border-color: var(--plum-700);
+}
+
+/* The lantern walks to the current stop. */
+.caps__walker {
+  position: absolute;
+  top: 7px;
+  left: calc((var(--at) * 2 + 1) / 6 * 100%);
+  transition: left 0.7s var(--ease-in-out, ease-in-out);
+}
+
+/* ==========================================================================
+   04 · FEATURES (static content: the index)
+   ========================================================================== */
+.index-wrap {
+  display: grid;
+  flex: 1;
+  align-content: center;
+}
+
+.index {
+  padding: clamp(1.25rem, 0.8rem + 2cqi, 2.75rem);
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.94);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(27 18 48 / 0.08), 0 18px 40px -18px rgb(27 18 48 / 0.35);
+}
+
+.index__list {
+  display: grid;
+  gap: var(--space-6) var(--space-5);
+}
+
+@container section (min-width: 36rem) {
+  .index__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container section (min-width: 60rem) {
+  .index__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.index__item {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+}
+
+.index__rule {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1.5px;
+  background: color-mix(in srgb, var(--plum-700) 30%, transparent);
+  transform-origin: left center;
+}
+
+.index__num {
+  color: var(--plum-600);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.index__title {
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.index__summary {
+  color: var(--slate);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+/* The eighth place: the account the seven share. */
+.index__hub {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  color: var(--white);
+  background: var(--plum-700);
+  border-radius: 10px;
+}
+
+.index__lantern {
+  position: relative;
+  margin: 0 0 0 7px;
+}
+
+.index__hub-text {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   05 · YOUR ACCOUNT, NEXT (Button A / Button B)
+   ========================================================================== */
+.next {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.next :focus-visible {
+  outline-color: var(--white);
+}
+
+.next__lead {
+  max-width: 32ch;
+  color: rgb(255 255 255 / 0.92);
+  font-size: clamp(1.125rem, 1rem + 0.5cqi, 1.375rem);
+  line-height: 1.5;
+}
+
+.next__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.next__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  font-size: var(--step-0);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.next__button:active {
+  transform: scale(0.97);
+}
+
+.next__button svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: currentColor;
+}
+
+/* Button A: the lantern's amber, the one warm button on the page. */
+.next__button--a {
+  color: var(--frame);
+  background: var(--amber);
+  border: 0;
+}
+
+/* Button B: quieter, outlined. */
+.next__button--b {
+  color: var(--white);
+  background: transparent;
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .next__button--a:hover {
+    background: #f6bd62;
+  }
+
+  .next__button--b:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+
+/* The map: Account A's lantern, and the path on to your account. */
+.next__map {
+  position: relative;
+  width: min(100%, 44rem);
+  aspect-ratio: 5 / 2;
+  margin: auto 0 0 auto;
+}
+
+.next__map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.next__path {
+  fill: none;
+  stroke: #ffd59a;
+  stroke-opacity: 0.8;
+  stroke-width: 0.35;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.next__node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  translate: -50% -7px;
+}
+
+.next__node .lantern {
+  position: relative;
+  margin: 0;
+}
+
+.next__ring {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.4rem;
+  border: 2px dashed rgb(255 255 255 / 0.85);
+  border-radius: 50%;
+}
+
+/* Labels on a dark chip: legible wherever the land or sky falls. */
+.next__label,
+.grow__node-label {
+  padding: 0.2em 0.65em;
+  color: var(--white);
+  font-size: var(--step--1);
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgb(20 12 38 / 0.78);
+  border-radius: var(--radius-pill);
+}
+
+/* The concept dialogs behind Button A and Button B. */
+.concept-dialog {
+  width: min(100% - 2rem, 28rem);
+  margin: auto;                /* the reset zeroes the browser's centring margin */
+  padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  color: var(--ink);
+  background: var(--white);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 30px 80px -20px rgb(15 8 30 / 0.6);
+}
+
+.concept-dialog[open] {
+  animation: dialog-in 0.25s var(--ease-out, ease-out);
+}
+
+.concept-dialog::backdrop {
+  background: rgb(15 8 30 / 0.6);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.concept-dialog__kicker {
+  color: var(--plum-600);
+}
+
+.concept-dialog__title {
+  margin: var(--space-2) 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--step-3, 1.75rem);
+  font-weight: 750;
+  line-height: 1.05;
+}
+
+.concept-dialog__text {
+  margin-bottom: var(--space-3);
+  color: var(--slate);
+  line-height: 1.55;
+}
+
+.concept-dialog form {
+  margin-top: var(--space-5);
+}
+
+.concept-dialog :focus-visible {
+  outline-color: var(--plum-600);
+}
+
+/* ==========================================================================
+   06 · GROWN (interactive slider over the account network)
+   ========================================================================== */
+.grow {
+  display: grid;
+  flex: 1;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@container section (min-width: 48rem) {
+  .grow {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  }
+}
+
+.grow :focus-visible {
+  outline-color: var(--white);
+}
+
+.grow__panel {
+  display: grid;
+  gap: var(--space-6);
+  padding: clamp(1.25rem, 1rem + 1.5cqi, 2rem);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 14px;
+}
+
+.grow__caption {
+  display: grid;
+  gap: var(--space-2);
+  min-height: 10.5em;   /* the longest stage's text: nothing below jumps */
+  align-content: start;
+}
+
+.grow__count {
+  color: var(--frame-text);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.grow__name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2cqi, 2.75rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1;
+}
+
+.grow__text {
+  color: #d9cff0;
+  line-height: 1.55;
+}
+
+.grow__control {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.grow__label {
+  color: var(--frame-text);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+/* The range input: a thin track filled in amber up to the thumb. */
+.grow__range {
+  --fill: 0%;
+  width: 100%;
+  height: var(--tap);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.grow__range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--amber) var(--fill), rgb(255 255 255 / 0.28) var(--fill));
+  border-radius: 2px;
+}
+
+.grow__range::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--amber) var(--fill), rgb(255 255 255 / 0.28) var(--fill));
+  border-radius: 2px;
+}
+
+.grow__range::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  background: #fff6e0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgb(242 169 59 / 0.45), 0 0 18px rgb(242 169 59 / 0.7);
+  appearance: none;
+}
+
+.grow__range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: #fff6e0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgb(242 169 59 / 0.45), 0 0 18px rgb(242 169 59 / 0.7);
+}
+
+.grow__ticks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grow__tick {
+  min-height: var(--tap);
+  padding: 0;
+  color: var(--frame-text);
+  font-size: var(--step--1);
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.grow__tick[aria-pressed='true'] {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* The network. */
+.grow__map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+@container section (min-width: 36rem) {
+  .grow__map {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.grow__map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.grow__line {
+  stroke: rgb(255 255 255 / 0.4);
+  stroke-width: 1.25;
+}
+
+.grow__line--opp {
+  stroke: rgb(242 169 59 / 0.75);
+}
+
+.grow__line--new {
+  stroke: var(--amber);
+  stroke-dasharray: 5 5;
+}
+
+.grow__node,
+.grow__hub,
+.grow__ring {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.grow__node {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+/* The node's dot sits on its point; the label hangs below it. */
+.grow__node {
+  translate: -50% -5px;
+  font-size: var(--step--1);
+}
+
+.grow__node::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: rgb(255 255 255 / 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgb(255 255 255 / 0.5);
+}
+
+.grow__node--opp::before {
+  background: var(--amber);
+  box-shadow: 0 0 12px var(--amber);
+}
+
+.grow__node--new::before {
+  width: 16px;
+  height: 16px;
+  margin-top: -3px;
+  background: transparent;
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 16px rgb(242 169 59 / 0.6);
+}
+
+.grow__hub {
+  display: grid;
+  justify-items: center;
+}
+
+.grow__lantern {
+  position: relative;
+  margin: 0;
+  transform: scale(1.6);
+}
+
+.grow__hub-label {
+  margin-top: 1.25rem;
+}
+
+.grow__hub {
+  translate: -50% -7px;   /* the lantern's centre on the point */
+}
+
+/* Retain: a ring around Account A, the renewal that keeps it. */
+.grow__ring {
+  width: 7.5rem;
+  aspect-ratio: 1;
+  border: 1.5px dashed rgb(242 169 59 / 0.8);
+  border-radius: 50%;
+}
+
+.grow__ring-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -0.4rem;
+  color: #ffd59a;
+  font-size: var(--step--2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .caps__walker {
+    transition: none;
+  }
+
+  .concept-dialog[open] {
+    animation: none;
+  }
+}
