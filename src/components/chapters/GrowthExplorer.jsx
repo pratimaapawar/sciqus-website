@@ -1,25 +1,24 @@
-import { useId, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
+import { useId, useState } from 'react'
 import { capabilities } from '../../data/product'
-import { useReveal } from '../story/useReveal'
 import './Chapters.css'
 
 /*
   Chapter 06 · Growth explorer: GROWN. (Assignment: interactive slider.)
 
-  Night. Account A is the brightest light, the lantern grown into a star,
-  and the slider walks its network through four stages, each adding to
-  the last:
-    Manage    its documents: ticket, meeting, invoice, contract
+  On the paper. The stage name very large on the left (Manage, Retain,
+  Identify, Grow) with its supplied sentence and the slider under it; on
+  the right, Account A's window, whose rows build up stage by stage:
+    Manage    the account at a glance and its recent activity
     Retain    the renewal that keeps it (Renewal: Mar 2027)
     Identify  the upsell and the cross-sell found in it
-    Grow      the referral that reaches a partner company
-  Every label is sample data already shown in the mockups.
+    Grow      the referral to a partner company
+  Every row is sample data already shown in the mockups.
 
-  A native range input (arrow keys, Home and End), with the four stage
-  names as buttons under it. aria-valuetext names the stage; a polite
-  live region reads its description. The map itself is decorative.
+  Moving the slider rolls the big word to the next stage (a vertical type
+  roll, CSS) and the window's rows rise in. A native range input (arrow
+  keys, Home and End), with the four stage names as buttons under it.
+  aria-valuetext names the stage; a polite live region reads its
+  sentence. The window is decorative (its content is the sample data).
 */
 
 const STAGES = [
@@ -29,89 +28,54 @@ const STAGES = [
   { id: 'grow', name: 'Grow', text: capabilities[2].summary },
 ]
 
-// Nodes in percent of the map box; `stage` is the first stage that shows it.
-const HUB = { x: 42, y: 56 }
-const NODES = [
-  { id: 'ticket', label: 'Ticket #1047', x: 20, y: 30, stage: 0 },
-  { id: 'meeting', label: 'Quarterly review', x: 14, y: 68, stage: 0 },
-  { id: 'invoice', label: 'INV-0321', x: 32, y: 88, stage: 0 },
-  { id: 'contract', label: 'Renewal contract', x: 56, y: 86, stage: 0 },
-  { id: 'upsell', label: 'Upsell', x: 70, y: 52, stage: 2, kind: 'opp' },
-  { id: 'cross', label: 'Cross-sell', x: 64, y: 30, stage: 2, kind: 'opp' },
-  { id: 'partner', label: 'Partner company', x: 88, y: 16, stage: 3, kind: 'new' },
+const TILES = [
+  ['Open tickets', '3'],
+  ['Upcoming meetings', '2'],
+  ['Invoices due', '1'],
+  ['Documents', '12'],
 ]
 
-const REDUCED = '(prefers-reduced-motion: reduce)'
+const ACTIVITY = [
+  ['Ticket #1042 resolved', '2h'],
+  ['Quarterly review booked', '1d'],
+  ['Invoice INV-0318 paid', '3d'],
+]
+
+// The rows each stage adds: [stage, tone, kind, text].
+const OPPORTUNITIES = [
+  [2, 'up', 'Upsell', 'Additional user licences'],
+  [2, 'cross', 'Cross-sell', 'Extended support plan'],
+  [3, 'ref', 'Referral', 'Introduction to a partner company'],
+]
 
 export default function GrowthExplorer() {
   const uid = useId()
-  const ref = useRef(null)
   const [stage, setStage] = useState(0)
   const current = STAGES[stage]
-
-  useReveal(ref, (tl, q) => {
-    tl.from(q('.grow__hub'), { opacity: 0, scale: 0.4, duration: 0.8, ease: 'back.out(1.6)' })
-      .from(q('.grow__node[data-stage="0"]'), { opacity: 0, scale: 0.5, duration: 0.5, stagger: 0.08, ease: 'back.out(1.8)' }, 0.3)
-      .from(q('.grow__line[data-stage="0"]'), { opacity: 0, duration: 0.5, stagger: 0.08 }, 0.4)
-      .from(q('.grow__panel'), { opacity: 0, y: 24, duration: 0.7, ease: 'power3.out' }, 0.2)
-  })
-
-  // Each stage's pieces come in (or go) as the slider moves. The first
-  // run only hides what the first stage doesn't show: what it does show
-  // is left to the chapter's entrance (useReveal above).
-  const firstRun = useRef(true)
-  useGSAP(
-    () => {
-      const reduce = window.matchMedia(REDUCED).matches
-      const q = gsap.utils.selector(ref)
-      const first = firstRun.current
-      firstRun.current = false
-      q('[data-stage]').forEach((el) => {
-        const on = Number(el.dataset.stage) <= stage
-        const isLine = el.classList.contains('grow__line')
-        if (first) {
-          if (!on) gsap.set(el, isLine ? { opacity: 0 } : { opacity: 0, scale: 0.5 })
-          return
-        }
-        gsap.to(el, {
-          opacity: on ? 1 : 0,
-          ...(isLine ? {} : { scale: on ? 1 : 0.5 }),
-          duration: reduce ? 0 : 0.5,
-          ease: on ? 'back.out(1.6)' : 'power2.in',
-          overwrite: 'auto',
-        })
-      })
-    },
-    { dependencies: [stage], scope: ref },
-  )
-
-  const line = (a, b, s, key, kind) => (
-    <line
-      key={key}
-      className={`grow__line${kind ? ` grow__line--${kind}` : ''}`}
-      data-stage={s}
-      x1={a.x}
-      y1={a.y}
-      x2={b.x}
-      y2={b.y}
-      vectorEffect="non-scaling-stroke"
-    />
-  )
+  const on = (s) => (s <= stage ? 'true' : 'false')
 
   return (
-    <div ref={ref} className="grow">
-      <div className="grow__panel">
+    <div className="grow">
+      <div className="grow__side">
+        {/* The big word: all four stacked in a one-line window that rolls. */}
+        <p className="grow__word" aria-hidden="true">
+          <span className="grow__word-roll" style={{ '--at': stage }}>
+            {STAGES.map((s) => (
+              <span key={s.id}>{s.name}</span>
+            ))}
+          </span>
+        </p>
+
         <div className="grow__caption" aria-live="polite" aria-atomic="true">
-          <p className="grow__count">
-            Stage {stage + 1} of {STAGES.length}
-          </p>
-          <h3 className="grow__name">{current.name}</h3>
+          <h3 className="visually-hidden">
+            Stage {stage + 1} of {STAGES.length}: {current.name}
+          </h3>
           <p className="grow__text">{current.text}</p>
         </div>
 
         <div className="grow__control">
           <label htmlFor={`${uid}-range`} className="grow__label">
-            Growth stage
+            Move the slider to follow Account A through the four stages.
           </label>
           <input
             id={`${uid}-range`}
@@ -141,28 +105,58 @@ export default function GrowthExplorer() {
         </div>
       </div>
 
-      <div className="grow__map" aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-          {NODES.filter((n) => n.stage < 3).map((n) => line(HUB, n, n.stage, n.id, n.kind))}
-          {line(HUB, NODES[6], 3, 'partner', 'new')}
-        </svg>
-        <span className="grow__ring" data-stage="1" style={{ left: `${HUB.x}%`, top: `${HUB.y}%` }}>
-          <span className="grow__ring-label">Renewal: Mar 2027</span>
-        </span>
-        <span className="grow__hub" style={{ left: `${HUB.x}%`, top: `${HUB.y}%` }}>
-          <span className="lantern grow__lantern" />
-          <span className="grow__node-label grow__hub-label">Account A</span>
-        </span>
-        {NODES.map((n) => (
-          <span
-            key={n.id}
-            className={`grow__node${n.kind ? ` grow__node--${n.kind}` : ''}`}
-            data-stage={n.stage}
-            style={{ left: `${n.x}%`, top: `${n.y}%` }}
-          >
-            <span className="grow__node-label">{n.label}</span>
-          </span>
-        ))}
+      <div className="grow__stage" aria-hidden="true">
+        <div className="gwin">
+          <div className="gwin__bar">
+            <span className="gwin__brand">AMS</span>
+            <span className="gwin__search">Search accounts, tickets, documents</span>
+          </div>
+          <div className="gwin__body">
+            <div className="gwin__head">
+              <span>
+                <b>Account A</b>
+                <small>Manufacturing · Account manager: AM</small>
+              </span>
+              <span className="gwin__pill gwin__pill--plum" data-on={on(1)}>
+                Renewal · Mar 2027
+              </span>
+            </div>
+
+            <div className="gwin__tiles">
+              {TILES.map(([label, value]) => (
+                <span key={label}>
+                  {label}
+                  <b>{value}</b>
+                </span>
+              ))}
+            </div>
+
+            <div className="gwin__panel">
+              <p className="gwin__panel-head">Recent activity</p>
+              {ACTIVITY.map(([text, time]) => (
+                <p key={text} className="gwin__row">
+                  <span>{text}</span>
+                  <small>{time}</small>
+                </p>
+              ))}
+              <p className="gwin__row gwin__row--new" data-on={on(1)}>
+                <span>Renewal contract uploaded</span>
+                <small>1w</small>
+              </p>
+            </div>
+
+            <div className="gwin__panel">
+              <p className="gwin__panel-head">Opportunities</p>
+              {OPPORTUNITIES.map(([s, tone, kind, text]) => (
+                <p key={kind} className="gwin__row gwin__row--new" data-on={on(s)}>
+                  <span className={`gwin__pill gwin__pill--${tone}`}>{kind}</span>
+                  <span className="gwin__grow">{text}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+        <span className="grow__note">Illustrative screen with sample data</span>
       </div>
     </div>
   )

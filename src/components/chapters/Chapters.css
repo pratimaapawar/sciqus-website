@@ -901,18 +901,6 @@
   }
 }
 
-/* Labels on a dark chip: legible wherever the land or sky falls. */
-.next__label,
-.grow__node-label {
-  padding: 0.2em 0.65em;
-  color: var(--white);
-  font-size: var(--step--1);
-  font-weight: 600;
-  white-space: nowrap;
-  background: rgb(20 12 38 / 0.78);
-  border-radius: var(--radius-pill);
-}
-
 /* The concept dialogs behind Button A and Button B. */
 .concept-dialog {
   width: min(100% - 2rem, 28rem);
@@ -967,72 +955,116 @@
 }
 
 /* ==========================================================================
-   06 · GROWN (interactive slider over the account network)
+   06 · GROWTH EXPLORER: the stage word, its sentence and the slider, beside
+   Account A's window building up. On the paper, edge to edge, its words on
+   C1's headline line. Scoped to .section--c6 and C6's own classes
+   (.grow*, .gwin*).
    ========================================================================== */
+.sections > .section--c6 {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  color: var(--ink);
+  background: transparent;
+  border-radius: 0;
+}
+
+@media (min-width: 64rem) {
+  .sections > .section--c6 {
+    margin-right: calc(var(--space-4) * -1);
+    margin-left: calc(var(--space-3) * -1);
+  }
+
+  .sections > #c6 {
+    padding-inline: max(72px, 6.7vw);
+  }
+}
+
+.section--c6 .section__chapter {
+  display: none;
+}
+
+/* No visible heading: the stage word leads. It stays for screen readers,
+   as the section's name. */
+.section--c6 .section__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .grow {
   display: grid;
   flex: 1;
-  gap: var(--space-6);
+  gap: clamp(2.5rem, 1.5rem + 3vw, 4rem);
   align-items: center;
 }
 
-@container section (min-width: 48rem) {
+@container section (min-width: 56rem) {
   .grow {
-    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 5rem);
   }
 }
 
 .grow :focus-visible {
-  outline-color: var(--white);
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
-.grow__panel {
+.grow__side {
   display: grid;
-  gap: var(--space-6);
-  padding: clamp(1.25rem, 1rem + 1.5cqi, 2rem);
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 14px;
-}
-
-.grow__caption {
-  display: grid;
-  gap: var(--space-2);
-  min-height: 10.5em;   /* the longest stage's text: nothing below jumps */
+  gap: var(--space-5);
   align-content: start;
 }
 
-.grow__count {
-  color: var(--frame-text);
-  font-size: var(--step--1);
-  font-weight: 600;
+/* ---------- The big word, rolling ---------- */
+.grow__word {
+  height: 1em;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 1rem + 10vw, 9.5rem);
+  font-weight: 650;
+  font-stretch: 90%;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
-.grow__name {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 1.4rem + 2cqi, 2.75rem);
-  font-weight: 800;
-  font-stretch: 88%;
-  line-height: 1;
+.grow__word-roll {
+  display: grid;
+  transform: translateY(calc(var(--at, 0) * -1em));
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.grow__word-roll > span {
+  display: block;
+  height: 1em;
 }
 
 .grow__text {
-  color: #d9cff0;
+  max-width: 34ch;
+  min-height: 3.1em;          /* two lines: the slider below never jumps */
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
   line-height: 1.55;
 }
 
+/* ---------- The slider ---------- */
 .grow__control {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
+  max-width: 30rem;
+  margin-top: var(--space-3);
 }
 
 .grow__label {
-  color: var(--frame-text);
+  color: var(--slate);
   font-size: var(--step--1);
-  font-weight: 600;
 }
 
-/* The range input: a thin track filled in amber up to the thumb. */
 .grow__range {
   --fill: 0%;
   width: 100%;
@@ -1044,178 +1076,275 @@
 }
 
 .grow__range::-webkit-slider-runnable-track {
-  height: 4px;
-  background: linear-gradient(to right, var(--amber) var(--fill), rgb(255 255 255 / 0.28) var(--fill));
-  border-radius: 2px;
+  height: 3px;
+  background: linear-gradient(var(--ink), var(--ink)) 0 / var(--fill) 100% no-repeat, rgb(21 18 28 / 0.15);
+  border-radius: 3px;
 }
 
 .grow__range::-moz-range-track {
-  height: 4px;
-  background: linear-gradient(to right, var(--amber) var(--fill), rgb(255 255 255 / 0.28) var(--fill));
-  border-radius: 2px;
+  height: 3px;
+  background: rgb(21 18 28 / 0.15);
+  border-radius: 3px;
+}
+
+.grow__range::-moz-range-progress {
+  height: 3px;
+  background: var(--ink);
+  border-radius: 3px;
 }
 
 .grow__range::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
-  margin-top: -9px;
-  background: #fff6e0;
-  border: 0;
+  margin-top: -9.5px;
+  background: var(--amber);
+  border: 3px solid var(--white);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgb(242 169 59 / 0.45), 0 0 18px rgb(242 169 59 / 0.7);
+  box-shadow: 0 0 0 1px rgb(21 18 28 / 0.15), 0 0 16px 3px rgb(242 169 59 / 0.55);
   appearance: none;
 }
 
 .grow__range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  background: #fff6e0;
-  border: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--amber);
+  border: 3px solid var(--white);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgb(242 169 59 / 0.45), 0 0 18px rgb(242 169 59 / 0.7);
+  box-shadow: 0 0 0 1px rgb(21 18 28 / 0.15), 0 0 16px 3px rgb(242 169 59 / 0.55);
+}
+
+.grow__range:focus-visible {
+  outline-offset: 2px;
 }
 
 .grow__ticks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  justify-content: space-between;
 }
 
 .grow__tick {
   min-height: var(--tap);
-  padding: 0;
-  color: var(--frame-text);
-  font-size: var(--step--1);
-  font-weight: 600;
+  padding: 0 0.25rem;
+  color: var(--slate);
+  font: 500 var(--step--1) var(--font-sans);
   background: none;
   border: 0;
-  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.grow__tick:first-child {
+  padding-left: 0;
+}
+
+.grow__tick:last-child {
+  padding-right: 0;
 }
 
 .grow__tick[aria-pressed='true'] {
-  color: var(--white);
-  text-decoration: underline;
-  text-decoration-color: var(--amber);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.35em;
+  color: var(--ink);
+  font-weight: 600;
 }
 
-/* The network. */
-.grow__map {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-}
-
-@container section (min-width: 36rem) {
-  .grow__map {
-    aspect-ratio: 16 / 10;
+@media (hover: hover) and (pointer: fine) {
+  .grow__tick:hover {
+    color: var(--ink);
   }
 }
 
-.grow__map svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.grow__line {
-  stroke: rgb(255 255 255 / 0.4);
-  stroke-width: 1.25;
-}
-
-.grow__line--opp {
-  stroke: rgb(242 169 59 / 0.75);
-}
-
-.grow__line--new {
-  stroke: var(--amber);
-  stroke-dasharray: 5 5;
-}
-
-.grow__node,
-.grow__hub,
-.grow__ring {
-  position: absolute;
-  translate: -50% -50%;
-}
-
-.grow__node {
+/* ---------- Account A's window ---------- */
+.grow__stage {
   display: grid;
-  justify-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
+  padding: clamp(1rem, 0.5rem + 2.5vw, 2.75rem);
+  background: var(--ground-stone);
+  border-radius: clamp(18px, 1rem + 1vw, 28px);
 }
 
-/* The node's dot sits on its point; the label hangs below it. */
-.grow__node {
-  translate: -50% -5px;
-  font-size: var(--step--1);
+.grow__note {
+  color: var(--slate);
+  font-size: 0.8125rem;
 }
 
-.grow__node::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  background: rgb(255 255 255 / 0.9);
-  border-radius: 50%;
-  box-shadow: 0 0 10px rgb(255 255 255 / 0.5);
+.gwin {
+  overflow: hidden;
+  font-size: 0.875rem;
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(21 18 28 / 0.06), 0 30px 50px -30px rgb(21 18 28 / 0.35);
 }
 
-.grow__node--opp::before {
-  background: var(--amber);
-  box-shadow: 0 0 12px var(--amber);
+.gwin__bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid #efedf2;
 }
 
-.grow__node--new::before {
-  width: 16px;
-  height: 16px;
-  margin-top: -3px;
-  background: transparent;
-  border: 2px solid var(--amber);
-  box-shadow: 0 0 16px rgb(242 169 59 / 0.6);
+.gwin__brand {
+  color: var(--plum-700);
+  font-weight: 700;
 }
 
-.grow__hub {
+.gwin__search {
+  flex: 1;
+  overflow: hidden;
+  padding: 0.3rem 0.75rem;
+  color: var(--slate);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: #f6f5f8;
+  border-radius: 6px;
+}
+
+.gwin__body {
   display: grid;
-  justify-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem;
 }
 
-.grow__lantern {
-  position: relative;
+.gwin__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.gwin__head b {
+  display: block;
+  font-size: 1.125rem;
+}
+
+.gwin__head small,
+.gwin__row small {
+  color: var(--slate);
+  font-size: 0.75rem;
+}
+
+.gwin__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.gwin__tiles span {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.7rem;
+  color: var(--slate);
+  font-size: 0.6875rem;
+  border: 1px solid #efedf2;
+  border-radius: 8px;
+}
+
+.gwin__tiles b {
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
+@container section (max-width: 30rem) {
+  .gwin__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gwin__panel {
+  padding: 0.7rem 0.85rem 0.3rem;
+  border: 1px solid #efedf2;
+  border-radius: 10px;
+}
+
+.gwin__panel-head {
+  margin: 0 0 0.3rem;
+  font-weight: 600;
+}
+
+.gwin__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin: 0;
-  transform: scale(1.6);
+  padding: 0.5rem 0;
+  border-top: 1px solid #f3f1f5;
 }
 
-.grow__hub-label {
-  margin-top: 1.25rem;
+.gwin__row > span:first-child:not(.gwin__pill),
+.gwin__grow {
+  flex: 1;
+  min-width: 0;
 }
 
-.grow__hub {
-  translate: -50% -7px;   /* the lantern's centre on the point */
+/* What a stage adds: its place is kept (the window never changes
+   height). Until its stage, a row is a faint placeholder bar; then its
+   content rises in. */
+.gwin__row--new {
+  position: relative;
 }
 
-/* Retain: a ring around Account A, the renewal that keeps it. */
-.grow__ring {
-  width: 7.5rem;
-  aspect-ratio: 1;
-  border: 1.5px dashed rgb(242 169 59 / 0.8);
-  border-radius: 50%;
-}
-
-.grow__ring-label {
+.gwin__row--new::after {
+  content: '';
   position: absolute;
-  bottom: 100%;
-  left: 50%;
-  translate: -50% -0.4rem;
-  color: #ffd59a;
-  font-size: var(--step--2);
+  top: 50%;
+  left: 0;
+  width: 55%;
+  height: 8px;
+  margin-top: -4px;
+  background: #f0eef3;
+  border-radius: 4px;
+  transition: opacity 0.3s ease;
+}
+
+.gwin__row--new[data-on='true']::after {
+  opacity: 0;
+}
+
+.gwin__row--new > *,
+.gwin__pill--plum {
+  transition: opacity 0.45s ease, transform 0.55s var(--ease-out);
+}
+
+.gwin__row--new[data-on='false'] > *,
+.gwin__pill--plum[data-on='false'] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.gwin__row--new[data-on='true'] {
+  background: linear-gradient(90deg, #fdf5e6, transparent 70%);
+}
+
+.gwin__pill {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   white-space: nowrap;
+  border-radius: 6px;
+}
+
+.gwin__pill--plum,
+.gwin__pill--up {
+  color: var(--plum-700);
+  background: var(--plum-100);
+}
+
+.gwin__pill--cross {
+  color: #23704a;
+  background: #e3f1e8;
+}
+
+.gwin__pill--ref {
+  color: #8a5a12;
+  background: #fdf0da;
 }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .caps__walker {
+  .grow__word-roll,
+  .gwin__row--new > *,
+  .gwin__row--new::after,
+  .gwin__pill--plum {
     transition: none;
   }
 

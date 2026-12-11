@@ -81,10 +81,9 @@ export const sections = [
     nav: 'Growth explorer',
     chapter: 'Grown',
     title: 'Grown.',
-    tone: 'light',
-    scene: { sky: 'night', off: 7200, hz: 0.82, gap: 0.05, ground: 0.95, groundSoft: 0.02 },
+    tone: 'dark',   // ink on the paper (no scene)
     assignment: 'Interactive slider',
     requirement: 'Interactive element such as a slider or animated content.',
-    planned: 'Interactive account network across four stages: manage, retain, identify, grow.',
+    planned: 'A slider through four stages (manage, retain, identify, grow): the stage word rolls and Account A\'s window builds up.',
   },
 ]
