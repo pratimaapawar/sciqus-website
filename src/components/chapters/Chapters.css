@@ -695,29 +695,75 @@
 }
 
 /* ==========================================================================
-   05 · YOUR ACCOUNT, NEXT (Button A / Button B)
+   05 · GET STARTED: centred; headline, one line, Button A and Button B,
+   and the dotted line from Account A to your account. On the paper again
+   (the scroll scrubs ink back to paper as it rises, see GetStarted.jsx).
+   Scoped to .section--c5 and C5's own classes (.next*, .concept-dialog*).
    ========================================================================== */
+.sections > .section--c5 {
+  margin-top: calc(var(--grid-gap) * -1);   /* meet C4: no seam */
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  text-align: center;
+  background: var(--ground);
+  border-radius: 0;
+}
+
+/* Its own height: spacious, but no empty screen below the route. */
+.sections > #c5 {
+  min-height: 0;
+  padding-block: clamp(5rem, 3rem + 7vw, 9rem);
+}
+
+@media (min-width: 64rem) {
+  .sections > .section--c5 {
+    margin-right: calc(var(--space-4) * -1);
+    margin-left: calc(var(--space-3) * -1);
+  }
+}
+
+.section--c5 .section__chapter {
+  display: none;
+}
+
+.section--c5 .section__title {
+  max-width: none;
+  color: inherit;
+  font-size: clamp(2.25rem, 1rem + 4.4vw, 4.5rem);
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
 .next {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  display: grid;
+  justify-items: center;
   gap: var(--space-6);
+  width: 100%;
 }
 
 .next :focus-visible {
-  outline-color: var(--white);
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .next__lead {
-  max-width: 32ch;
-  color: rgb(255 255 255 / 0.92);
-  font-size: clamp(1.125rem, 1rem + 0.5cqi, 1.375rem);
+  max-width: 34ch;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   line-height: 1.5;
+  opacity: 0.8;
 }
 
 .next__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
 }
 
@@ -726,11 +772,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.5em;
-  min-height: 3rem;
-  padding: 0 1.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
   font-size: var(--step-0);
-  font-weight: 700;
+  font-weight: 600;
   border-radius: var(--radius-pill);
+  cursor: pointer;
   transition:
     background-color var(--dur-fast) ease,
     transform var(--dur-press) var(--ease-out);
@@ -746,75 +793,112 @@
   fill: currentColor;
 }
 
-/* Button A: the lantern's amber, the one warm button on the page. */
+/* Button A: solid ink. Button B: outlined. */
 .next__button--a {
-  color: var(--frame);
-  background: var(--amber);
-  border: 0;
+  color: var(--white);
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
 }
 
-/* Button B: quieter, outlined. */
 .next__button--b {
-  color: var(--white);
+  color: var(--ink);
   background: transparent;
-  border: 1.5px solid rgb(255 255 255 / 0.75);
+  border: 1.5px solid var(--ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .next__button--a:hover {
-    background: #f6bd62;
+    background: var(--plum-900);
+    border-color: var(--plum-900);
   }
 
   .next__button--b:hover {
-    background: rgb(255 255 255 / 0.12);
+    background: rgb(21 18 28 / 0.06);
   }
 }
 
-/* The map: Account A's lantern, and the path on to your account. */
-.next__map {
-  position: relative;
-  width: min(100%, 44rem);
-  aspect-ratio: 5 / 2;
-  margin: auto 0 0 auto;
+@media (max-width: 39.99rem) {
+  .next__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 22rem;
+  }
 }
 
-.next__map svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+/* ---------- The route: Account A to your account ---------- */
+.next__route {
+  display: flex;
+  align-items: flex-start;
+  width: min(100%, 40rem);
+  margin-top: var(--space-6);
 }
 
-.next__path {
-  fill: none;
-  stroke: #ffd59a;
-  stroke-opacity: 0.8;
-  stroke-width: 0.35;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-.next__node {
-  position: absolute;
+.next__point {
   display: grid;
+  flex-shrink: 0;
   justify-items: center;
   gap: var(--space-3);
-  translate: -50% -7px;
+  width: 7rem;
 }
 
-.next__node .lantern {
-  position: relative;
-  margin: 0;
+.next__dot,
+.next__ring {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.next__dot {
+  background: var(--amber);
+  box-shadow: 0 0 0 6px rgb(242 169 59 / 0.18), 0 0 18px 4px rgb(242 169 59 / 0.5);
 }
 
 .next__ring {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-top: -0.4rem;
-  border: 2px dashed rgb(255 255 255 / 0.85);
-  border-radius: 50%;
+  border: 1.5px dashed var(--ink);
+  transition: background-color var(--dur-base) ease, border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+}
+
+/* Lit while Button A or B is hovered or focused. */
+.next__point--you[data-lit='true'] .next__ring {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 6px rgb(242 169 59 / 0.18), 0 0 18px 4px rgb(242 169 59 / 0.5);
+}
+
+.next__name {
+  color: var(--slate);
+  font-size: var(--step--1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The dotted line, drawn by --draw (0 to 1). */
+.next__line {
+  --draw: 1;
+  flex: 1;
+  height: 2px;
+  margin-top: 6px;
+  margin-inline: -2.25rem;
+  background: repeating-linear-gradient(90deg, rgb(21 18 28 / 0.45) 0 2px, transparent 2px 8px);
+  clip-path: inset(0 calc((1 - var(--draw)) * 100%) 0 0);
+}
+
+/* Phone: the route runs down the page. */
+@media (max-width: 39.99rem) {
+  .next__route {
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+  }
+
+  .next__line {
+    flex: none;
+    width: 2px;
+    height: 5.5rem;
+    margin: var(--space-2) 0;
+    background: repeating-linear-gradient(180deg, rgb(21 18 28 / 0.45) 0 2px, transparent 2px 8px);
+    clip-path: inset(0 0 calc((1 - var(--draw)) * 100%) 0);
+  }
 }
 
 /* Labels on a dark chip: legible wherever the land or sky falls. */

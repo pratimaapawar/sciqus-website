@@ -70,8 +70,7 @@ export const sections = [
     nav: 'Get started',
     chapter: 'Your account, next',
     title: 'Your account, next.',
-    tone: 'light',
-    scene: { sky: 'dusk', off: 5760, hz: 0.62, gap: 0.075, sunX: 1100, ground: 0.9, groundSoft: 0.03 },
+    tone: 'dark',   // ink on the paper again (no scene)
     assignment: 'Button A / Button B',
     requirement: 'Two functional buttons: Button A and Button B.',
     planned: '"Book a demo" and "Watch video" buttons, each opening an accessible dialog.',
