@@ -59,11 +59,10 @@ export const sections = [
     nav: 'Features',
     chapter: 'What connects it all',
     title: 'What connects it all.',
-    tone: 'dark',
-    scene: { sky: 'after', off: 4320, hz: 0.76, gap: 0.05, sun: false, ground: 0.93, groundSoft: 0.04 },
+    tone: 'light',  // white on ink: the page's one inverted section (no scene)
     assignment: 'Static content',
     requirement: 'Static content: text, images, or a combination.',
-    planned: 'Editorial index of the seven product features.',
+    planned: 'The seven features as a ruled list on ink, beside the matching product screen.',
   },
   {
     id: 'c5',
