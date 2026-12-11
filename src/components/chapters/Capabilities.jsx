@@ -1,194 +1,159 @@
-import { useId, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { capabilities, heroFragments } from '../../data/product'
-import { Fragment } from '../containers/HeroFragments'
-import { useReveal } from '../story/useReveal'
+import { capabilities } from '../../data/product'
 import './Chapters.css'
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 /*
   Chapter 03 · Capabilities: RETAINED. DISCOVERED. REFERRED.
-  (Assignment: interactive element, an arrow-controlled slider.)
 
-  Noon. The three supplied capabilities, one at a time, each with the
-  piece of Account A it acts on (sample data from the mockups): the
-  renewal contract it keeps, the upsell and cross-sell it finds, the
-  referral it earns. Under them, the lantern walks a short path with one
-  stop per capability.
+  The three supplied capabilities as stone cards, one below another, each
+  with its title, its line and the part of Account A it acts on (sample
+  data from the mockups). It opens on the renewal contract, the last of
+  C2's documents to leave.
 
-  Previous / next buttons (and the arrow keys anywhere inside the slider)
-  move it; it never moves on its own. A polite live region announces each
-  change. Hidden slides are inert, so Tab never lands in them.
+  On desktop a short index (Retain, Identify, Refer) stays beside the
+  cards and lights the one being read; choosing an entry scrolls to its
+  card. On a phone the cards simply stack. Each card rises in once as it
+  arrives; with reduced motion they are simply there.
 */
 
-const WORDS = { retain: 'Retained', identify: 'Discovered', refer: 'Referred' }
-const doc = (id) => heroFragments.find((f) => f.id === id)
+const SHORT = { retain: 'Retain', identify: 'Identify', refer: 'Refer' }
 
-function Sample({ id }) {
-  if (id === 'retain') return <Fragment {...doc('document')} />
-  if (id === 'refer') return <Fragment {...doc('referral')} />
+// The product view for each capability (sample data from the mockups).
+const DOCUMENTS = [
+  ['Master services agreement', 'PDF · Updated 2 Dec 2026'],
+  ['Renewal contract 2027', 'PDF · Updated 28 Nov 2026', 'Renewal · Mar 2027'],
+  ['Statement of work', 'DOCX · Updated 14 Oct 2026'],
+  ['Data processing addendum', 'PDF · Updated 9 Sep 2026'],
+]
+const OPPORTUNITIES = [
+  ['up', 'Upsell', 'Additional user licences'],
+  ['cross', 'Cross-sell', 'Extended support plan'],
+  ['ref', 'Referral', 'Introduction to a partner company'],
+]
+
+function View({ id }) {
+  if (id === 'retain') {
+    return (
+      <div className="cview">
+        <p className="cview__head">
+          Contracts and documents <span>Account A</span>
+        </p>
+        {DOCUMENTS.map(([name, meta, pill]) => (
+          <p key={name} className="cview__row" data-lit={Boolean(pill)}>
+            <span className="cview__doc">
+              {name}
+              <span>{meta}</span>
+            </span>
+            {pill && <span className="cview__pill cview__pill--plum">{pill}</span>}
+          </p>
+        ))}
+      </div>
+    )
+  }
+  // Identify and Refer: the same list of opportunities, lit differently.
+  const lit = id === 'identify' ? ['up', 'cross'] : ['ref']
   return (
-    <div className="opps">
-      <p className="opps__head">
-        Opportunities <span>Account A</span>
+    <div className="cview">
+      <p className="cview__head">
+        Opportunities <span>Account A · 3 suggested</span>
       </p>
-      <p className="opps__row">
-        <span className="opps__pill opps__pill--up">Upsell</span> Additional user licences
-      </p>
-      <p className="opps__row">
-        <span className="opps__pill opps__pill--cross">Cross-sell</span> Extended support plan
-      </p>
+      {OPPORTUNITIES.map(([tone, kind, text]) => (
+        <p key={kind} className="cview__row" data-lit={lit.includes(tone)}>
+          <span className={`cview__pill cview__pill--${tone}`}>{kind}</span>
+          <span className="cview__text">{text}</span>
+        </p>
+      ))}
     </div>
   )
 }
 
-const REDUCED = '(prefers-reduced-motion: reduce)'
-
 export default function Capabilities() {
-  const uid = useId()
   const ref = useRef(null)
-  const slideRefs = useRef([])
-  const indexRef = useRef(0)
-  const [index, setIndex] = useState(0)
-  const count = capabilities.length
+  const cardRefs = useRef([])
+  const [active, setActive] = useState(0)
 
-  useReveal(ref, (tl, q) => {
-    tl.from(q('.caps'), { opacity: 0, y: 40, duration: 0.8, ease: 'power3.out' })
-      .from(q('.caps__slide[data-active="true"] .caps__word'), { yPercent: 100, opacity: 0, duration: 0.7, ease: 'power3.out' }, 0.25)
-      .from(q('.caps__slide[data-active="true"] .caps__sample'), { y: 30, rotation: -4, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.35)
-      .from(q('.caps__stop'), { scale: 0, duration: 0.4, stagger: 0.1, ease: 'back.out(2)' }, 0.5)
-  })
-
-  // Slides after the first start hidden; GSAP fades between them.
-  const { contextSafe } = useGSAP(
+  useGSAP(
     () => {
-      slideRefs.current.forEach((el, i) => gsap.set(el, { opacity: i === 0 ? 1 : 0 }))
+      // The index follows whichever card holds the middle of the screen.
+      cardRefs.current.forEach((card, i) => {
+        ScrollTrigger.create({
+          trigger: card,
+          start: 'top 55%',
+          end: 'bottom 55%',
+          onToggle: (self) => self.isActive && setActive(i),
+        })
+      })
+
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        cardRefs.current.forEach((card) => {
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: card, start: 'top 88%', once: true },
+          })
+          tl.from(card, { y: 64, opacity: 0, duration: 0.9, ease: 'power3.out' })
+            .from(card.querySelector('.cview'), { y: 28, duration: 0.9, ease: 'power3.out' }, 0.12)
+        })
+      })
+      return () => mm.revert()
     },
     { scope: ref },
   )
 
-  // Tweens are made through contextSafe at event time (as in the hero
-  // carousel), so they are cleaned up on unmount and render stays pure.
-  const go = (dir) => contextSafe(step)(dir)
-
-  function step(dir) {
-    const from = indexRef.current
-    const to = (from + dir + count) % count
-    indexRef.current = to
-    setIndex(to)
-    const reduce = window.matchMedia(REDUCED).matches
-    const travel = reduce ? 0 : 48
-    const incoming = slideRefs.current[to]
-    const outgoing = slideRefs.current[from]
-    gsap.to(outgoing, { x: -dir * travel, opacity: 0, duration: reduce ? 0.15 : 0.4, ease: 'power2.in', overwrite: true })
-    gsap.fromTo(
-      incoming,
-      { x: dir * travel, opacity: 0 },
-      { x: 0, opacity: 1, duration: reduce ? 0.15 : 0.6, delay: reduce ? 0 : 0.15, ease: 'power3.out', overwrite: true },
-    )
-    if (!reduce) {
-      gsap.fromTo(
-        incoming.querySelector('.caps__sample'),
-        { y: 24, rotation: dir * 5 },
-        { y: 0, rotation: 0, duration: 0.8, delay: 0.2, ease: 'power3.out' },
-      )
-    }
-  }
-
-  const onKeyDown = (event) => {
-    if (event.key === 'ArrowRight') go(1)
-    else if (event.key === 'ArrowLeft') go(-1)
-    else return
+  const jump = (event, i) => {
     event.preventDefault()
+    const card = cardRefs.current[i]
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    card.focus({ preventScroll: true })
   }
-
-  const current = capabilities[index]
 
   return (
-    <div ref={ref} className="caps-wrap">
-      <div
-        className="caps"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Core capabilities"
-        onKeyDown={onKeyDown}
-      >
-        <div id={`${uid}-slides`} className="caps__slides">
+    <div ref={ref} className="caps">
+      <nav className="caps-index" aria-label="Capabilities">
+        <ol>
           {capabilities.map((cap, i) => (
-            <article
-              key={cap.id}
-              ref={(el) => {
-                slideRefs.current[i] = el
-              }}
-              className="caps__slide"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}: ${WORDS[cap.id]}`}
-              data-active={i === index}
-              inert={i !== index}
-            >
-              <div className="caps__text">
-                <p className="caps__count">
-                  {String(i + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-                </p>
-                <p className="caps__word-mask">
-                  <span className="caps__word">{WORDS[cap.id]}.</span>
-                </p>
-                <h3 className="caps__title">{cap.title}</h3>
-                <p className="caps__summary">{cap.summary}</p>
-              </div>
-              <div className="caps__sample" aria-hidden="true">
-                <Sample id={cap.id} />
-                <span className="caps__sample-note">Sample data</span>
-              </div>
-            </article>
+            <li key={cap.id}>
+              <a
+                href={`#cap-${cap.id}`}
+                aria-current={i === active ? 'true' : undefined}
+                onClick={(event) => jump(event, i)}
+              >
+                {SHORT[cap.id]}
+              </a>
+            </li>
           ))}
-        </div>
+        </ol>
+      </nav>
 
-        <div className="caps__controls">
-          <button
-            type="button"
-            className="round-button"
-            aria-label="Previous capability"
-            aria-controls={`${uid}-slides`}
-            onClick={() => go(-1)}
+      <ol className="caps-cards">
+        {capabilities.map((cap, i) => (
+          <li
+            key={cap.id}
+            id={`cap-${cap.id}`}
+            ref={(el) => {
+              cardRefs.current[i] = el
+            }}
+            className="cap-card"
+            tabIndex={-1}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M14.5 6l-6 6 6 6" />
-            </svg>
-          </button>
-
-          {/* The lantern's path: one stop per capability. */}
-          <div className="caps__path" aria-hidden="true" style={{ '--at': index }}>
-            <ol className="caps__stops">
-              {capabilities.map((cap, i) => (
-                <li key={cap.id} className="caps__stop" data-on={i <= index}>
-                  <span>{WORDS[cap.id]}</span>
-                </li>
-              ))}
-            </ol>
-            <span className="caps__walker">
-              <span className="lantern caps__lantern" />
-            </span>
-          </div>
-
-          <button
-            type="button"
-            className="round-button"
-            aria-label="Next capability"
-            aria-controls={`${uid}-slides`}
-            onClick={() => go(1)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M9.5 6l6 6-6 6" />
-            </svg>
-          </button>
-        </div>
-
-        <p className="visually-hidden" aria-live="polite" aria-atomic="true">
-          Capability {index + 1} of {count}: {WORDS[current.id]}. {current.title}. {current.summary}
-        </p>
-      </div>
+            <div className="cap-card__text">
+              <h3 className="cap-card__title">
+                {i + 1}. {cap.title}
+              </h3>
+              <p className="cap-card__summary">{cap.summary}</p>
+            </div>
+            <div className="cap-card__view" aria-hidden="true">
+              <View id={cap.id} />
+              <span className="cap-card__note">Sample data</span>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }

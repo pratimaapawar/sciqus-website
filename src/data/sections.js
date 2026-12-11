@@ -48,11 +48,10 @@ export const sections = [
     nav: 'Capabilities',
     chapter: 'Retained, discovered, referred',
     title: 'Retained. Discovered. Referred.',
-    tone: 'dark',
-    scene: { sky: 'noon', off: 2880, hz: 0.76, gap: 0.05, sun: false, ground: 0.93, groundSoft: 0.04 },
-    assignment: 'Arrow slider',
+    tone: 'dark',   // ink on the paper (no scene of its own)
+    assignment: 'Interactive element',
     requirement: 'Interactive element, such as an image slider with navigation arrows.',
-    planned: 'Manual arrow-controlled slider: retain, identify, refer.',
+    planned: 'Stacked capability cards with a sticky index that follows the scroll and jumps to each card.',
   },
   {
     id: 'c4',
