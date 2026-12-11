@@ -117,17 +117,23 @@ export default function App() {
         menuOpen={drawerOpen}
         onMenuToggle={toggleMenu}
         menuButtonRef={menuButtonRef}
+        sections={sections}
+        activeId={activeId}
       />
 
       <div className="shell">
-        <Sidebar
-          isDesktop={isDesktop}
-          drawerOpen={drawerOpen}
-          activeId={activeId}
-          onClose={closeMenu}
-          settings={settings}
-          onToggleSetting={toggleSetting}
-        />
+        {/* Phones and tablets only, as the menu drawer: on desktop the
+            chapters have the whole width (no sidebar panel). */}
+        {!isDesktop && (
+          <Sidebar
+            isDesktop={false}
+            drawerOpen={drawerOpen}
+            activeId={activeId}
+            onClose={closeMenu}
+            settings={settings}
+            onToggleSetting={toggleSetting}
+          />
+        )}
 
         {/* While the drawer is open, the page behind it is `inert`:
             no clicks, no Tab focus, hidden from screen readers.

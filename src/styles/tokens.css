@@ -59,6 +59,13 @@
   --gingham-stripe: rgb(150 118 196 / 0.4);   /* one stripe ≈ #c9b8e1; crossing ≈ #a98ccd */
   --gingham-check: 10px;                      /* width of one stripe */
 
+  /* ---- The ground (the new direction): warm paper, stone panels ----
+     The whole page stands on Ground; Stone is the one panel material.
+     Ink on Ground 17:1; Slate on Ground 4.9:1. */
+  --ground: #f5f4f0;
+  --ground-stone: #eae8e2;
+  --ink-soft: #4d4854;   /* secondary text on Ground, 8.4:1 */
+
   /* Frame: the storyboard's deep plum, now the material of the sidebar
      and footer panels. Light text on it: #fff 17.9:1, #bdb5d3 9.1:1. */
   --frame: #1b1230;
@@ -88,7 +95,7 @@
   --stone: #7f7892;      /* UI boundaries such as switch tracks, 3.7:1 (WCAG 1.4.11) */
 
   /* ---- Semantic roles: what components actually use ---- */
-  --color-bg: var(--gingham-ground);   /* the mount the six windows sit on */
+  --color-bg: var(--ground);           /* the paper the page stands on */
   --color-panel: var(--paper);         /* a container's default material */
   --color-surface: var(--mist);        /* quiet fills inside a container */
   --color-text: var(--ink);
@@ -198,7 +205,7 @@
 @media (min-width: 64rem) {
   :root {
     --header-h: 5rem;
-    --logo-h: 3.5rem;
+    --logo-h: 2.5rem;    /* inside the floating header bar */
   }
 }
 

@@ -46,7 +46,6 @@
 
 /* The documents from the opening, reused as objects in a chapter: in
    normal flow, always visible (the opening's layer hides them). */
-.connected__spot .frag,
 .caps__sample .frag {
   position: relative;
   inset: auto;
@@ -54,8 +53,42 @@
 }
 
 /* ==========================================================================
-   02 · CONNECTED (text block + the documents joined to Account A)
+   02 · CONNECTED (text block + Account A's threads, tied in one knot)
+   C2 is not a separate panel: it continues C1's fabric edge to edge,
+   meeting C1 with no gap, so the opening's cloth simply goes on. Every
+   rule here is scoped to .section--c2 or .connected / .weave.
    ========================================================================== */
+.sections > .section--c2 {
+  margin-top: calc(var(--grid-gap) * -1);   /* meet C1: no gap, no seam */
+  margin-inline: calc(var(--gutter) * -1);  /* edge to edge, as C1 */
+  color: var(--plum-900);
+  background: #f3eff7;                      /* the fabric's own ground, until it paints */
+  border-radius: 0;
+}
+
+@media (min-width: 64rem) {
+  /* Edge to edge, exactly as far as C1 reaches; the words start on the
+     same line as C1's headline (C1's --c1-left, from the window width). */
+  .sections > .section--c2 {
+    margin-right: calc(var(--space-4) * -1);
+    margin-left: calc(var(--space-3) * -1);
+  }
+
+  .sections > #c2 {
+    padding-inline: max(72px, 6.7vw);
+  }
+}
+
+/* The cloth: C1's tile, lined up with C1's by Connected.jsx (which sets
+   background-position), behind everything in the chapter. */
+.connected__fabric {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f3eff7 url('/assets/textures/gingham-soft.jpg') 0 0 / 440px 440px repeat;
+  pointer-events: none;
+}
+
 .connected {
   display: grid;
   flex: 1;
@@ -91,6 +124,7 @@
 
 .connected__desc {
   max-width: 34ch;
+  color: #3b2c52;                 /* as C1's lead, on the same cloth */
   font-size: clamp(1.0625rem, 0.95rem + 0.4cqi, 1.25rem);
   line-height: 1.6;
 }
@@ -121,64 +155,158 @@
   font-weight: 500;
 }
 
-/* The map: one shape (11:10) for the box and its drawing, so cards
-   placed in percent sit on the ends of their lines. */
-.connected__map {
+/* ---------- The weave ----------
+   Threads in a stretched 100 × 100 drawing; labels and the knot placed
+   in percent on top. Loose ends run outside the box and are cut by the
+   chapter's edge. */
+.weave {
   position: relative;
   justify-self: center;
-  width: min(100%, calc(62svh * 1.1), 40rem);
-  aspect-ratio: 11 / 10;
+  will-change: transform;   /* its scroll drift moves one layer, no repaint */
+  width: min(100%, 40rem, calc(68svh * 1.1));
+  aspect-ratio: 1.1;
 }
 
-.connected__lines {
+@container section (max-width: 55.99rem) {
+  .weave {
+    width: 100%;
+    aspect-ratio: 0.8;
+    margin-block: var(--space-5) var(--space-7);
+    /* Under the text here: loose ends may leave by the sides and the
+       bottom, but not run up through the words. */
+    clip-path: inset(0 -100vmax -100vmax -100vmax);
+  }
+
+  .weave__label {
+    max-width: 9.5rem;
+  }
+}
+
+.weave__threads {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   overflow: visible;
 }
 
-.connected__line {
+.weave__tail,
+.weave__lead {
   fill: none;
   stroke: var(--plum-700);
-  stroke-opacity: 0.55;
-  stroke-width: 0.35;
+  stroke-width: 0.24;             /* drawing units: about 1.3px at full size */
+  stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
 
-.connected__spot {
-  position: absolute;
-  translate: -50% -50%;
+/* Loose ends quieter than the part that reaches the knot. */
+.weave__tail {
+  stroke-opacity: 0.28;
 }
 
-.connected__hub {
+.weave__lead {
+  stroke-opacity: 0.6;
+}
+
+/* A label sits beside its point on the thread, marked by a small bead. */
+.weave__label {
+  position: absolute;
+  width: max-content;
+  max-width: 11.5rem;
+  margin: 0;
+  translate: 0.9rem -50%;
+  line-height: 1.25;
+  text-shadow: 0 0 10px #fbf9f5, 0 0 3px #fbf9f5;
+}
+
+.weave__label--end {
+  text-align: right;
+  translate: calc(-100% - 0.9rem) -50%;
+}
+
+.weave__label::before {
+  content: '';
   position: absolute;
   top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 6.5rem;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  color: var(--white);
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 750;
-  background: var(--plum-700);
+  left: calc(-0.9rem - 3.5px);
+  width: 7px;
+  height: 7px;
+  translate: 0 -50%;
+  background: #fbf9f5;
+  border: 1.5px solid var(--plum-700);
   border-radius: 50%;
-  box-shadow:
-    0 0 0 6px rgb(242 169 59 / 0.35),
-    0 0 40px 6px rgb(242 169 59 / 0.35);
 }
 
-.connected__lantern {
-  top: 22%;
-  left: 50%;
+.weave__label--end::before {
+  right: calc(-0.9rem - 3.5px);
+  left: auto;
 }
 
-.connected__hub > span:last-child {
-  margin-top: 0.9rem;
+.weave__in {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.weave__kind {
+  color: var(--plum-600);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.weave__text {
+  color: var(--plum-900);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* The knot: Account A, where every thread is tied. */
+.weave__tie {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.weave__glow,
+.weave__knot {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Centred by negative offsets, not translate (GSAP scales these). */
+.weave__glow {
+  top: -4.5rem;
+  left: -4.5rem;
+  width: 9rem;
+  height: 9rem;
+  background: radial-gradient(closest-side, rgb(242 169 59 / 0.42), rgb(242 169 59 / 0.12) 55%, transparent);
+}
+
+.weave__knot {
+  top: -7.5px;
+  left: -7.5px;
+  width: 15px;
+  height: 15px;
+  background: var(--plum-700);
+  box-shadow: 0 0 0 4px rgb(242 169 59 / 0.75), 0 0 16px 4px rgb(242 169 59 / 0.5);
+}
+
+.weave__account {
+  position: absolute;
+  top: 1.15rem;
+  left: -5rem;
+  width: 10rem;
+  text-align: center;
+  color: var(--plum-900);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 750;
+  font-stretch: 90%;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 10px #fbf9f5, 0 0 3px #fbf9f5;
 }
 
 /* ==========================================================================

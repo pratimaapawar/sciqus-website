@@ -37,8 +37,7 @@ export const sections = [
     nav: 'Introduction',
     chapter: 'Connected',
     title: 'Connected.',
-    tone: 'dark',
-    scene: { sky: 'morn', off: 1440, hz: 0.74, gap: 0.06, sunX: 1180, ground: 0.93, groundSoft: 0.04 },
+    tone: 'dark',   // plum words on C1's fabric, which C2 continues (no scene of its own)
     assignment: 'Text block',
     requirement: 'Text block or additional information.',
     planned: 'Product introduction with editorial typography and margin annotations.',

@@ -30,14 +30,8 @@ html {
 
 body {
   min-height: 100dvh;
-  /* Micro gingham: two sets of translucent lavender stripes, one across
-     and one down. Where they cross, the two layers add up to the deeper
-     lavender squares of woven gingham. */
+  /* Plain warm paper: the one ground the whole story stands on. */
   background-color: var(--color-bg);
-  background-image:
-    linear-gradient(90deg, var(--gingham-stripe) 50%, transparent 50%),
-    linear-gradient(var(--gingham-stripe) 50%, transparent 50%);
-  background-size: calc(var(--gingham-check) * 2) calc(var(--gingham-check) * 2);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--step-0);

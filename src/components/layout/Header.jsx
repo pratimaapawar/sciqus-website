@@ -1,14 +1,19 @@
 import './Header.css'
 
 /*
-  White "letterhead" header.
+  The header: a slim white bar floating over the paper page.
   The official Sciqus logo is a JPG on a white background (it has no
-  transparency), so the header itself is white: the logo sits on it
+  transparency), so the bar itself is white: the logo sits on it
   seamlessly, unaltered, at its original proportions.
+
+  Desktop: logo, the six chapters (the current one marked, from the
+  scroll-spy) and Book a demo. Below 1024px the chapters live in the
+  menu drawer instead (the hamburger).
 */
-export default function Header({ menuOpen, onMenuToggle, menuButtonRef }) {
+export default function Header({ menuOpen, onMenuToggle, menuButtonRef, sections = [], activeId }) {
   return (
     <header className="site-header">
+      <div className="site-header__bar">
       {/* Hamburger: visible below 1024px only (CSS). A "disclosure" button:
           aria-expanded tells screen readers whether the menu is open. */}
       <button
@@ -47,10 +52,26 @@ export default function Header({ menuOpen, onMenuToggle, menuButtonRef }) {
         </span>
       </p>
 
+      <nav className="chapter-nav" aria-label="Chapters">
+        <ul>
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a
+                href={`#${section.id}`}
+                aria-current={section.id === activeId ? 'location' : undefined}
+              >
+                {section.nav}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <a className="header-cta" href="#c5">
         <span className="header-cta__long">Book a demo</span>
         <span className="header-cta__short">Demo</span>
       </a>
+      </div>
     </header>
   )
 }

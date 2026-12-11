@@ -35,13 +35,13 @@
 }
 
 .hero-world__fabric {
-  background: #f3eff7 url('/assets/textures/gingham-soft.jpg') 0 0 / 440px 440px repeat;
+  background: var(--ground);
 }
 
 /* The veil: shown only while the opening plays (data-intro is set before
    first paint by index.html), and lifted as it starts. */
 .hero-world__pre {
-  background: #fbf9f5;
+  background: #fdfcfa;          /* a breath lighter than the paper */
   opacity: 0;
 }
 
@@ -98,7 +98,7 @@
 
 .hero-world__cue {
   display: grid;
-  color: var(--plum-900);
+  color: var(--ink);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.35;
@@ -106,7 +106,7 @@
 }
 
 .hero-world__cue span {
-  color: var(--plum-600);
+  color: var(--ink-soft);
 }
 
 /* ---------- The words ----------
@@ -114,16 +114,15 @@
    every frame the headline moves (measured: 2 fps with it, 34 fps
    without, in software rendering). */
 
-/* On the fabric the words are deep plum: 7:1 or more on its darkest
-   lavender. */
+/* Ink on paper. */
 .section--c1 {
-  color: var(--plum-900);
-  background: #f3eff7;
+  color: var(--ink);
+  background: var(--ground);
 }
 
 .hero__lead {
   max-width: 35ch;
-  color: #3b2c52;
+  color: var(--ink-soft);
   font-size: clamp(1rem, 0.85rem + 0.6cqi, 1.0625rem);
   line-height: 1.5;
 }
@@ -203,6 +202,10 @@
     width: 420px;
     transform: scale(var(--hero-s));
     transform-origin: 0 0;
+    /* As C1 scrolls away, the window rises a little faster than the
+       page (Hero.jsx scrubs --c1-rise). `translate` composes with the
+       scale above without touching it. */
+    translate: 0 var(--c1-rise, 0px);
   }
 
   /* The documents at the size they had around the 420px window. */
@@ -275,33 +278,33 @@
 }
 
 .section--c1 .carousel__title {
-  color: var(--plum-900);
+  color: var(--ink);
 }
 
 .section--c1 .carousel__summary {
-  color: #4a3d5e;
+  color: var(--ink-soft);
 }
 
 .section--c1 .carousel__note {
-  color: #5a4e6c;
+  color: var(--slate);
 }
 
 .section--c1 .carousel__button {
-  color: var(--plum-700);
-  background: rgb(255 255 255 / 0.85);
-  border-color: var(--plum-700);
+  color: var(--ink);
+  background: var(--white);
+  border-color: var(--ink);
 }
 
 .section--c1 .carousel__track {
-  background: color-mix(in srgb, var(--plum-700) 30%, transparent);
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
 }
 
 .section--c1 .carousel__fill {
-  background: var(--plum-700);
+  background: var(--ink);
 }
 
 .section--c1 .carousel :focus-visible {
-  outline-color: var(--plum-700);
+  outline-color: var(--ink);
 }
 
 /* ---------- The opening's starting state ----------

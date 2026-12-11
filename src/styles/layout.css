@@ -6,24 +6,17 @@
    a screen tall. Breakpoints (mobile-first):
      < 1024px    header + hamburger (the sidebar is a drawer); chapters
                  stacked, 01 edge to edge
-     >= 1024px   permanent sticky sidebar beside the chapters; 01 is the
-                 full-screen opening, reaching over the sidebar's column
+     >= 1024px   no sidebar: the chapters have the whole width; 01 is
+                 the full-screen opening, edge to edge
 
    rem in media queries uses the browser's default size, so the "Larger
    type" setting never moves these breakpoints.
    ========================================================================== */
 
-/* ---------- App shell: sidebar column + content column ---------- */
+/* ---------- App shell: the content column (the sidebar exists only as
+   the phone and tablet menu drawer, which is fixed, out of the flow) ---------- */
 .shell {
   display: block;
-}
-
-@media (min-width: 64rem) {
-  .shell {
-    display: grid;
-    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-    align-items: start;
-  }
 }
 
 /* ---------- Content column: <main> + <footer> ---------- */
@@ -90,10 +83,8 @@
   padding: clamp(1.5rem, 0.9rem + 2.4vw, 4rem);
 }
 
-/* Desktop: Container 01 is the opening, the full screen under the header.
-   It reaches over the sidebar's column to both edges, and sits above
-   the sidebar, which it uncovers as it scrolls away (the sidebar is
-   sticky underneath). Keyboard focus in the sidebar lifts it on top. */
+/* Desktop: Container 01 is the opening, the full screen under the header,
+   reaching over the content column's padding to both edges. */
 @media (min-width: 64rem) {
   .content {
     max-width: none;
@@ -102,12 +93,8 @@
   .section--c1 {
     z-index: 3;
     margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0
-      calc((var(--sidebar-w) + var(--space-3)) * -1);
+      calc(var(--space-3) * -1);
     border-radius: 0;
-  }
-
-  .sidebar:focus-within {
-    z-index: 5;
   }
 }
 
