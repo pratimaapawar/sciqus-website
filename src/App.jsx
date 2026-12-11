@@ -4,7 +4,6 @@ import Sidebar from './components/layout/Sidebar'
 import Footer from './components/layout/Footer'
 import ReviewerBadge from './components/layout/ReviewerBadge'
 import ContainerSection from './components/ui/ContainerSection'
-import StoryThread from './components/story/StoryThread'
 import { useOpening } from './components/story/useOpening'
 import { useChapterRefresh } from './components/story/useReveal'
 import { HeroIntro, HeroShowcase, HeroWorld } from './components/containers/Hero'
@@ -144,9 +143,6 @@ export default function App() {
             {/* The story, one chapter after another: 01 is the opening
                 (full screen), 02–06 follow as full-screen windows. */}
             <div className="sections" ref={sectionsRef}>
-              {/* One line connecting the chapters in story order, drawn
-                  behind them; its bead is the lantern. See StoryThread.jsx. */}
-              <StoryThread ids={sectionIds} activeId={activeId} rootRef={sectionsRef} />
               {sections.map((section) => {
                 const chapter = chapters[section.id]
                 const filled = section.id === 'c1' || chapterIds.indexOf(section.id) < filledCount

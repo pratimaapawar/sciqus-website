@@ -53,260 +53,167 @@
 }
 
 /* ==========================================================================
-   02 · CONNECTED (text block + Account A's threads, tied in one knot)
-   C2 is not a separate panel: it continues C1's fabric edge to edge,
-   meeting C1 with no gap, so the opening's cloth simply goes on. Every
-   rule here is scoped to .section--c2 or .connected / .weave.
+   02 · INTRODUCTION: the statement, the facts, the file of documents.
+   No panel: C2 stands on the page's own paper, straight after C1, edge to
+   edge, its words on C1's headline line. Every rule here is scoped to
+   .section--c2 or to C2's own classes.
    ========================================================================== */
 .sections > .section--c2 {
   margin-top: calc(var(--grid-gap) * -1);   /* meet C1: no gap, no seam */
   margin-inline: calc(var(--gutter) * -1);  /* edge to edge, as C1 */
-  color: var(--plum-900);
-  background: #f3eff7;                      /* the fabric's own ground, until it paints */
+  padding-inline: var(--gutter);
+  color: var(--ink);
+  background: transparent;                  /* the page's paper */
   border-radius: 0;
 }
 
 @media (min-width: 64rem) {
-  /* Edge to edge, exactly as far as C1 reaches; the words start on the
-     same line as C1's headline (C1's --c1-left, from the window width). */
   .sections > .section--c2 {
     margin-right: calc(var(--space-4) * -1);
     margin-left: calc(var(--space-3) * -1);
   }
 
+  /* The words start on C1's headline line (C1's --c1-left). */
   .sections > #c2 {
     padding-inline: max(72px, 6.7vw);
+    padding-top: clamp(4rem, 2rem + 6vh, 7rem);
   }
 }
 
-/* The cloth: C1's tile, lined up with C1's by Connected.jsx (which sets
-   background-position), behind everything in the chapter. */
-.connected__fabric {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: #f3eff7 url('/assets/textures/gingham-soft.jpg') 0 0 / 440px 440px repeat;
-  pointer-events: none;
+/* No chapter label: the statement speaks for itself. */
+.section--c2 .section__chapter {
+  display: none;
+}
+
+/* The heading is the product's message: the statement's first line. */
+.section--c2 .section__title {
+  max-width: none;
+  font-size: clamp(1.75rem, 0.9rem + 3.4vw, 3.5rem);
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
 }
 
 .connected {
   display: grid;
-  flex: 1;
-  gap: var(--space-7);
-  align-items: center;
+  gap: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  margin-top: calc(var(--space-6) * -1);   /* the statement continues the heading */
 }
 
-@container section (min-width: 56rem) {
-  .connected {
-    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
-  }
+/* ---------- The statement ---------- */
+.statement-wrap {
+  position: relative;
 }
 
-.connected__text {
-  display: grid;
-  gap: var(--space-5);
-  align-content: start;
-}
-
-.connected__message {
-  color: var(--plum-700);
+.statement {
+  max-width: 19em;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1rem + 2.4cqi, 2.75rem);
-  font-weight: 750;
-  font-stretch: 90%;
-  line-height: 1;
+  font-size: clamp(1.75rem, 0.9rem + 3.4vw, 3.5rem);
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.06;
   letter-spacing: -0.02em;
 }
 
-.connected__message > span {
-  display: inline-block;
+/* Account A's light, reading along in the margin (desktop only: on a
+   phone there is no margin to travel in). */
+.statement__marker {
+  display: none;
 }
 
-.connected__desc {
-  max-width: 34ch;
-  color: #3b2c52;                 /* as C1's lead, on the same cloth */
-  font-size: clamp(1.0625rem, 0.95rem + 0.4cqi, 1.25rem);
-  line-height: 1.6;
+@media (min-width: 64rem) {
+  .statement__marker {
+    position: absolute;
+    top: 0.35em;
+    left: -2.25rem;
+    display: block;
+    width: 10px;
+    height: 10px;
+    background: var(--amber);
+    border-radius: 50%;
+    box-shadow: 0 0 14px 2px rgb(242 169 59 / 0.55);
+    font-size: clamp(1.75rem, 0.9rem + 3.4vw, 3.5rem);
+  }
 }
 
-/* Margin notes: the product's facts, set small, each on its own rule. */
-.notes {
-  display: grid;
-  gap: var(--space-3);
+/* ---------- The facts: one quiet row ---------- */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) clamp(2rem, 1rem + 4vw, 4.5rem);
+  margin: 0;
 }
 
-.notes > div {
-  display: grid;
-  gap: 0.1em;
-  padding-left: var(--space-3);
-  border-left: 1.5px solid color-mix(in srgb, var(--plum-700) 45%, transparent);
-}
-
-.notes dt {
-  color: var(--plum-600);
+.facts dt {
+  color: var(--slate);
   font-size: var(--step--2);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.notes dd {
+.facts dd {
+  margin: 0.2rem 0 0;
   font-size: var(--step--1);
   font-weight: 500;
 }
 
-/* ---------- The weave ----------
-   Threads in a stretched 100 × 100 drawing; labels and the knot placed
-   in percent on top. Loose ends run outside the box and are cut by the
-   chapter's edge. */
-.weave {
-  position: relative;
-  justify-self: center;
-  will-change: transform;   /* its scroll drift moves one layer, no repaint */
-  width: min(100%, 40rem, calc(68svh * 1.1));
-  aspect-ratio: 1.1;
+/* ---------- The file of documents ----------
+   Paper slips in one row, each at its own small height, running off both
+   edges of the page. */
+.file {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-block: var(--space-4) var(--space-7);
+  overflow: hidden;
 }
 
-@container section (max-width: 55.99rem) {
-  .weave {
-    width: 100%;
-    aspect-ratio: 0.8;
-    margin-block: var(--space-5) var(--space-7);
-    /* Under the text here: loose ends may leave by the sides and the
-       bottom, but not run up through the words. */
-    clip-path: inset(0 -100vmax -100vmax -100vmax);
-  }
-
-  .weave__label {
-    max-width: 9.5rem;
+@media (min-width: 64rem) {
+  .file {
+    margin-inline: calc(max(72px, 6.7vw) * -1);
   }
 }
 
-.weave__threads {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  overflow: visible;
-}
-
-.weave__tail,
-.weave__lead {
-  fill: none;
-  stroke: var(--plum-700);
-  stroke-width: 0.24;             /* drawing units: about 1.3px at full size */
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-/* Loose ends quieter than the part that reaches the knot. */
-.weave__tail {
-  stroke-opacity: 0.28;
-}
-
-.weave__lead {
-  stroke-opacity: 0.6;
-}
-
-/* A label sits beside its point on the thread, marked by a small bead. */
-.weave__label {
-  position: absolute;
+.file__track {
+  display: flex;
+  gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
   width: max-content;
-  max-width: 11.5rem;
-  margin: 0;
-  translate: 0.9rem -50%;
-  line-height: 1.25;
-  text-shadow: 0 0 10px #fbf9f5, 0 0 3px #fbf9f5;
+  padding-left: clamp(1rem, 4vw, 4rem);
+  will-change: transform;
 }
 
-.weave__label--end {
-  text-align: right;
-  translate: calc(-100% - 0.9rem) -50%;
-}
-
-.weave__label::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: calc(-0.9rem - 3.5px);
-  width: 7px;
-  height: 7px;
-  translate: 0 -50%;
-  background: #fbf9f5;
-  border: 1.5px solid var(--plum-700);
-  border-radius: 50%;
-}
-
-.weave__label--end::before {
-  right: calc(-0.9rem - 3.5px);
-  left: auto;
-}
-
-.weave__in {
+.slip {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.2rem;
+  align-content: start;
+  width: clamp(12.5rem, 9rem + 9vw, 16.5rem);
+  margin-top: var(--lift, 0px);
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(21 18 28 / 0.06), 0 24px 40px -28px rgb(21 18 28 / 0.35);
 }
 
-.weave__kind {
+.slip--referral {
+  background: #fff6e3;
+}
+
+.slip__kind {
   color: var(--plum-600);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
-.weave__text {
-  color: var(--plum-900);
-  font-size: 0.875rem;
-  font-weight: 500;
+.slip__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-/* The knot: Account A, where every thread is tied. */
-.weave__tie {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-.weave__glow,
-.weave__knot {
-  position: absolute;
-  border-radius: 50%;
-}
-
-/* Centred by negative offsets, not translate (GSAP scales these). */
-.weave__glow {
-  top: -4.5rem;
-  left: -4.5rem;
-  width: 9rem;
-  height: 9rem;
-  background: radial-gradient(closest-side, rgb(242 169 59 / 0.42), rgb(242 169 59 / 0.12) 55%, transparent);
-}
-
-.weave__knot {
-  top: -7.5px;
-  left: -7.5px;
-  width: 15px;
-  height: 15px;
-  background: var(--plum-700);
-  box-shadow: 0 0 0 4px rgb(242 169 59 / 0.75), 0 0 16px 4px rgb(242 169 59 / 0.5);
-}
-
-.weave__account {
-  position: absolute;
-  top: 1.15rem;
-  left: -5rem;
-  width: 10rem;
-  text-align: center;
-  color: var(--plum-900);
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 750;
-  font-stretch: 90%;
-  letter-spacing: -0.01em;
-  text-shadow: 0 0 10px #fbf9f5, 0 0 3px #fbf9f5;
+.slip__meta {
+  color: var(--slate);
+  font-size: 0.8125rem;
 }
 
 /* ==========================================================================
